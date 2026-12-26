@@ -1,0 +1,244 @@
+{
+  "data": "HI-Small_Trans.csv",
+  "quality": {
+    "format": "IBM AML transaction CSV",
+    "rows_raw": 5078345,
+    "rows": 5078345,
+    "rows_dropped": 0,
+    "null_required_rows": 0,
+    "unparsed_timestamps": 0,
+    "unparsed_amounts": 0,
+    "unparsed_labels": 0,
+    "duplicate_identity_rows": 12,
+    "accounts": 515088,
+    "self_transfers": 591212,
+    "self_transfer_rate": 0.116418,
+    "laundering_transactions": 5177,
+    "laundering_transaction_rate": 0.001019,
+    "label_values": {
+      "0": 5073168,
+      "1": 5177
+    },
+    "ts_min": 1661990400.0,
+    "ts_max": 1663517880.0,
+    "timestamp_min": "2022-09-01 00:00:00",
+    "timestamp_max": "2022-09-18 16:18:00",
+    "timestamps_sorted": false,
+    "amount_min": 1e-06,
+    "amount_max": 1046302363293.48,
+    "negative_amounts": 0,
+    "payment_currencies": {
+      "US Dollar": 1895172,
+      "Euro": 1168297,
+      "Swiss Franc": 234860,
+      "Yuan": 213752,
+      "Shekel": 192184,
+      "Rupee": 190202,
+      "UK Pound": 180738,
+      "Yen": 155209,
+      "Ruble": 155178,
+      "Bitcoin": 146066,
+      "Canadian Dollar": 140042,
+      "Australian Dollar": 136769,
+      "Mexican Peso": 110159,
+      "Saudi Riyal": 89014,
+      "Brazil Real": 70703
+    },
+    "receiving_currencies": {
+      "US Dollar": 1879341,
+      "Euro": 1172017,
+      "Swiss Franc": 237884,
+      "Yuan": 206551,
+      "Shekel": 194988,
+      "Rupee": 192065,
+      "UK Pound": 181255,
+      "Ruble": 157361,
+      "Yen": 156319,
+      "Bitcoin": 148151,
+      "Canadian Dollar": 141357,
+      "Australian Dollar": 138511,
+      "Mexican Peso": 111030,
+      "Saudi Riyal": 89971,
+      "Brazil Real": 71544
+    },
+    "payment_formats": {
+      "Cheque": 1864331,
+      "Credit Card": 1323324,
+      "ACH": 600797,
+      "Cash": 490891,
+      "Reinvestment": 481056,
+      "Wire": 171855,
+      "Bitcoin": 146091
+    },
+    "amount_paid_ne_received": 72158,
+    "amounts_not_fx_converted": true,
+    "columns": [
+      "Timestamp",
+      "From Bank",
+      "Account",
+      "To Bank",
+      "Account",
+      "Amount Received",
+      "Receiving Currency",
+      "Amount Paid",
+      "Payment Currency",
+      "Payment Format",
+      "Is Laundering"
+    ],
+    "columns_canonical": [
+      "Timestamp",
+      "From Bank",
+      "Account",
+      "To Bank",
+      "Account.1",
+      "Amount Received",
+      "Receiving Currency",
+      "Amount Paid",
+      "Payment Currency",
+      "Payment Format",
+      "Is Laundering"
+    ]
+  },
+  "timing_sec": {
+    "load": 39.09,
+    "sqlite": 9.664,
+    "evaluate": 146.177,
+    "agent": 11.413,
+    "total": 212.417
+  },
+  "split": {
+    "t1": 1662229500.0,
+    "t2": 1662562500.0,
+    "feature_sec": 3.064,
+    "n_train_accounts": 510598,
+    "n_test_accounts": 513292,
+    "test_accounts_unseen_in_train": 2694,
+    "cycle_size_nunique_test": 16,
+    "cycle_size_max_test": 7926.0,
+    "reciprocal_positive_frac_test": 0.006269,
+    "reciprocal_max_test": 3.0
+  },
+  "models": {
+    "no_graph": {
+      "pr_auc": 0.01353,
+      "precision_at_0_5": 0.013264,
+      "recall_at_0_5": 0.031945,
+      "precision_at_top_1pct": 0.011494,
+      "recall_at_top_1pct": 0.021177,
+      "base_rate": 0.005428,
+      "n": 513292,
+      "n_positive": 2786,
+      "n_train": 510598,
+      "n_train_positive": 2416,
+      "fit_sec": 40.571,
+      "features": [
+        "out_n",
+        "out_sum",
+        "in_n",
+        "in_sum"
+      ],
+      "importance": {
+        "out_n": 0.091041,
+        "out_sum": 0.36069,
+        "in_n": 0.132265,
+        "in_sum": 0.416004
+      }
+    },
+    "graph_scc": {
+      "pr_auc": 0.012609,
+      "precision_at_0_5": 0.010111,
+      "recall_at_0_5": 0.021895,
+      "precision_at_top_1pct": 0.009936,
+      "recall_at_top_1pct": 0.018306,
+      "base_rate": 0.005428,
+      "n": 513292,
+      "n_positive": 2786,
+      "n_train": 510598,
+      "n_train_positive": 2416,
+      "fit_sec": 39.405,
+      "features": [
+        "out_n",
+        "out_sum",
+        "in_n",
+        "in_sum",
+        "out_deg",
+        "in_deg",
+        "pagerank",
+        "cycle_size"
+      ],
+      "importance": {
+        "out_n": 0.085396,
+        "out_sum": 0.298861,
+        "in_n": 0.121757,
+        "in_sum": 0.325444,
+        "out_deg": 0.036502,
+        "in_deg": 0.065869,
+        "pagerank": 0.064547,
+        "cycle_size": 0.001624
+      }
+    },
+    "graph_temporal": {
+      "pr_auc": 0.012551,
+      "precision_at_0_5": 0.010656,
+      "recall_at_0_5": 0.020818,
+      "precision_at_top_1pct": 0.011105,
+      "recall_at_top_1pct": 0.020459,
+      "base_rate": 0.005428,
+      "n": 513292,
+      "n_positive": 2786,
+      "n_train": 510598,
+      "n_train_positive": 2416,
+      "fit_sec": 60.382,
+      "features": [
+        "out_n",
+        "out_sum",
+        "in_n",
+        "in_sum",
+        "out_deg",
+        "in_deg",
+        "pagerank",
+        "cycle_size",
+        "reciprocal"
+      ],
+      "importance": {
+        "out_n": 0.081917,
+        "out_sum": 0.30419,
+        "in_n": 0.116031,
+        "in_sum": 0.335693,
+        "out_deg": 0.034944,
+        "in_deg": 0.062106,
+        "pagerank": 0.06335,
+        "cycle_size": 0.000667,
+        "reciprocal": 0.001102
+      }
+    }
+  },
+  "comparison": {
+    "baseline": "graph_scc",
+    "improved": "graph_temporal",
+    "change": "Added reciprocal, the count of counterparties in a strict time-ordered 2-cycle. Same windows, same feature matrix, same forest.",
+    "pr_auc_baseline": 0.012609,
+    "pr_auc_improved": 0.012551,
+    "pr_auc_no_graph": 0.01353
+  },
+  "agent": {
+    "cases": 100,
+    "score_source": "graph_temporal",
+    "writer": "template_writer",
+    "claims": 500,
+    "rejected_by_critic": 0,
+    "sec_per_case": 0.1141,
+    "example": {
+      "account": "70_1004286F0",
+      "verdict": "REVIEW",
+      "claims": [
+        "- model risk score 1.00 [E1]",
+        "- 12524 outgoing transfers totalling 17958917199 [E2]",
+        "- 55 incoming transfers totalling 126967 [E3]",
+        "- shortest time-ordered return in at most five hops: none [E4]",
+        "- R2 Fan-out: one account paying many others may indicate dispersal. [E5]"
+      ],
+      "rejected": []
+    }
+  }
+}

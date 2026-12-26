@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.csv
+*.zip
+*.sqlite
+*.db
+data/
+Untitled
+.DS_Store
+*.log
+_probe_header.py
