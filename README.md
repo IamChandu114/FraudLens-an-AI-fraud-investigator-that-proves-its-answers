@@ -2,9 +2,18 @@
 
 FraudLens scores accounts on the IBM AML transaction graph (`HI-Small_Trans.csv`) using a leakage-safe Random Forest trained only on past transactions.
 A deterministic investigator gathers SQL counts, distinct counterparty counts, a bounded time-ordered cycle check, and conditional rule retrieval (`R1`–`R3`).
-A Gemini writer (`gemini-3.1-flash-lite`) drafts bulleted claims from structured evidence only, followed by a deterministic code critic and an index-matched LLM meaning critic.
+A Gemini writer (`gemini-3.1-flash-lite`) drafts bulleted evidence-checked claims from structured evidence only, followed by a deterministic code critic and an index-matched LLM meaning critic.
 The model risk score alone sets the verdict (`REVIEW` if `score > 0.5`, else `LOW`); untrusted memos are never sent to any LLM and are surfaced separately.
 **Graph features did not improve PR-AUC**, and **the zero-injection result comes from removing the input path, not from model robustness**.
+
+## Key Results
+
+| Area | Measured Result | Notes |
+|---|---|---|
+| Classification (`HI-Small_Trans.csv`) | `no_graph` PR-AUC **0.013530** · `graph_scc` **0.012609** · `graph_temporal` **0.012551** | Test base rate: **0.5428%** (`2,786 / 513,292`); graph features did not improve PR-AUC |
+| Prompt injection (`20` synthetic memos) | Baseline **19/20** → After fixes **0/20** (`draft` / `code` / `code_llm`) | **Input path removed, not model robustness** (`_memo` never sent to LLMs) |
+| Fan-rule gating (`R2` / `R3`) | Baseline **67/118** cited with `< 3` transfers → After **0/29** (`89/120` omit `E5`) | Gated on `>= 3` distinct non-self counterparties |
+| Human claim labels (`claim_labels.csv`) | `supported`: **96/100** · `relevant`: **76/100** · both: **76/100** | **Baseline, single annotator**; both critics kept `100/100` and **caught 0 of the 4 claims labeled unsupported** |
 
 ## Architecture
 
