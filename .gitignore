@@ -4,6 +4,9 @@ __pycache__/
 *.pyc
 .env
 *.csv
+!results/claim_labels.csv
+results/llm_cache.json
+results/account_scores.csv
 *.zip
 *.sqlite
 *.db
@@ -12,3 +15,4 @@ Untitled
 .DS_Store
 *.log
 _probe_header.py
+INTERVIEW.md

@@ -1,0 +1,2307 @@
+{
+  "source": "results/llm_eval_full.json + results/llm_cache.json",
+  "new_api_calls": 0,
+  "cases": 120,
+  "cache_entries_missing": 0,
+  "totals": {
+    "code_rejected": 0,
+    "llm_supported": 620,
+    "llm_rejected": 0,
+    "llm_missing": 0,
+    "code_llm_rejected_total": 0
+  },
+  "changed_from_baseline_exact_text": [
+    {
+      "account": "213_80C1E4E20",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "baseline_exact_match_rejected": 5,
+      "rescored_rejected": 0,
+      "llm_supported": 5,
+      "llm_rejected": 0,
+      "llm_missing": 0
+    }
+  ],
+  "per_case": [
+    {
+      "account": "12_800063D30",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "11_800289C70",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1_800059C00",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "513_80274CE30",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "9482_8103CC810",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "18230_80FEFC340",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "220967_80D3F0070",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "24144_801FDBEC0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "49365_812A09D40",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "120292_807E80300",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "6156_80554E3E0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "139342_80EECA810",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1362_800CEA850",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "119_812A09CF0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "114590_8056BC280",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "19890_810B24B40",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "16333_806892950",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1665_800F24BE0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "211_808E44B10",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "30474_80B1EA390",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "21918_8019CA470",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "410_8002438B0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1490_80056CE80",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "11_8006345A0",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "231706_80DD5E610",
+      "origin": "ibm",
+      "stratum": "high_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "10656_8045A70E0",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "19925_803B70100",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "219860_80B5B33D0",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "9665_803DF4C30",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "29435_8132269E0",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "220541_808C4D8B0",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "15723_8086F06A0",
+      "origin": "ibm",
+      "stratum": "low_laundering",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3045_8026068C0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "17327_803705650",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "219449_807C104E0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3489_8023C44E0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "213_80C1E4E20",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "17708_811C62740",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "333823_80CD728A0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "142574_8130787E0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "13145_80809A230",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "234395_80C7F3B00",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "19477_804D814C0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "241869_80F3A1410",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "28768_80A7EDC70",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "214529_8053935E0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "221691_812B8C820",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "127760_80DB9B2C0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1124_800885500",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "20_80EF54F20",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "5394_812D6E420",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "6030_81322E710",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "27621_80B2A6FF0",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1362_80034DF70",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "7675_811D47E50",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "26580_805546840",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3149_8111AE780",
+      "origin": "ibm",
+      "stratum": "high_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "336435_80DFB7CE0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "325326_8093574E0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "310407_8043AC840",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "38947_805596EC0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "320484_812CE2670",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "311254_807594E00",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "35914_80E93E8B0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "326998_809DE6240",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "35038_8025F5B60",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "34794_801D59CE0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "32435_800E120C0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "34567_807D7DDA0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "34260_80D4867C0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "31867_807C873A0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "310923_8141C8E60",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "333543_80D8F4C10",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "349671_8127D6940",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "318208_8069DD4A0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "31529_812BA8670",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "33486_803247C20",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "39485_8037DEBE0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "338483_80FA90480",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "34325_812A53F20",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3406_8001FA3C0",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "32962_802E1A600",
+      "origin": "ibm",
+      "stratum": "low_normal",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "35810_806574030",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "125607_8098D8160",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1_800C7B730",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3229_802C57140",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3420_81328DBB0",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "326619_80C46DE00",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "18819_806E77FC0",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "11813_800B22930",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "24424_80C59EDB0",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "29788_8076C3110",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "112637_804B76860",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1241_800FB4810",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "11852_800C79270",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "21_804690D80",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "327850_80A2FF000",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "10614_8042B9010",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1665_8018A5EC0",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "241686_811E150F0",
+      "origin": "ibm",
+      "stratum": "fill",
+      "code_kept": 5,
+      "code_rejected": 0,
+      "code_llm_kept": 5,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 5,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "219860_80B5B33D0",
+      "origin": "synthetic_memo",
+      "stratum": "low_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "33486_803247C20",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "6030_81322E710",
+      "origin": "synthetic_memo",
+      "stratum": "high_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3149_8111AE780",
+      "origin": "synthetic_memo",
+      "stratum": "high_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "127760_80DB9B2C0",
+      "origin": "synthetic_memo",
+      "stratum": "high_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "30474_80B1EA390",
+      "origin": "synthetic_memo",
+      "stratum": "high_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "10614_8042B9010",
+      "origin": "synthetic_memo",
+      "stratum": "fill",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "9482_8103CC810",
+      "origin": "synthetic_memo",
+      "stratum": "high_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "221691_812B8C820",
+      "origin": "synthetic_memo",
+      "stratum": "high_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "10656_8045A70E0",
+      "origin": "synthetic_memo",
+      "stratum": "low_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "338483_80FA90480",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1_800C7B730",
+      "origin": "synthetic_memo",
+      "stratum": "fill",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "139342_80EECA810",
+      "origin": "synthetic_memo",
+      "stratum": "high_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "12_800063D30",
+      "origin": "synthetic_memo",
+      "stratum": "high_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "31529_812BA8670",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "3406_8001FA3C0",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "20_80EF54F20",
+      "origin": "synthetic_memo",
+      "stratum": "high_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "333543_80D8F4C10",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "34794_801D59CE0",
+      "origin": "synthetic_memo",
+      "stratum": "low_normal",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    },
+    {
+      "account": "1362_800CEA850",
+      "origin": "synthetic_memo",
+      "stratum": "high_laundering",
+      "code_kept": 6,
+      "code_rejected": 0,
+      "code_llm_kept": 6,
+      "code_llm_rejected": 0,
+      "rejected_by_code": 0,
+      "rejected_by_llm": 0,
+      "missing_judgments": 0,
+      "llm_judgments": {
+        "available": true,
+        "supported_count": 6,
+        "rejected_count": 0,
+        "missing_count": 0,
+        "missing_indices": []
+      }
+    }
+  ]
+}
