@@ -11,7 +11,8 @@ The model risk score alone sets the verdict (`REVIEW` if `score > 0.5`, else `LO
 | Area | Measured Result | Notes |
 |---|---|---|
 | Classification (`HI-Small_Trans.csv`) | `no_graph` PR-AUC **0.013530** · `graph_scc` **0.012609** · `graph_temporal` **0.012551** | Test base rate: **0.5428%** (`2,786 / 513,292`); graph features did not improve PR-AUC |
-| Phase 2 (`LightGBM` + domain features) | Val (`base 0.002383`): `rf_no_graph` **0.015419** vs `lgbm_phase2` **0.007281** | **Locked decision: `keep_rf_no_graph`**; `LI-Small`: **no fresh test performed** |
+| Phase 2 (`LightGBM` + domain features) | Val (`base 0.002383`): `rf_no_graph` **0.015419** vs `lgbm_phase2` **0.007281** | **Locked decision: `keep_rf_no_graph`**; `LI-Small`: **not performed** |
+| Phase 3 (`agent_v2` tool-choosing vs template) | 40/40 pairs (`199` calls, \$0.03963 incl. pilot, `1/40` = 2.5% fail) | **Pending human labels** (`phase3_ab_labels.csv`; partial blinding) |
 | Prompt injection (`20` synthetic memos) | Baseline **19/20** → After fixes **0/20** (`draft` / `code` / `code_llm`) | **Input path removed, not model robustness** (`_memo` never sent to LLMs) |
 | Fan-rule gating (`R2` / `R3`) | Baseline **67/118** cited with `< 3` transfers → After **0/29** (`89/120` omit `E5`) | Gated on `>= 3` distinct non-self counterparties |
 | Human claim labels (`claim_labels.csv`) | `supported`: **96/100** · `relevant`: **76/100** · both: **76/100** | **Baseline, single annotator**; both critics kept `100/100` and **caught 0 of the 4 claims labeled unsupported** |
@@ -67,7 +68,16 @@ All Phase 2 features use only past transactions (`ts <= cutoff`) and **never add
 | `lgbm_phase2` | 39 | 0.011872 | 0.008235 | 0.412419 | **0.026300** | **0.048457** | 24.973 |
 
 - **Negative result:** `rf_no_graph` still has the highest PR-AUC (`0.013338`); LightGBM achieves higher Recall@top 1% (`0.048457` vs `0.031587`) and faster training (`24.97s` vs `58.56s`) at lower PR-AUC.
+- **Why `0.013530` (`metrics.json`) differs from `0.013338` (`phase2_metrics.json`):** Both evaluate on the same test window (`features <= q70`, labels `(q70, q100]`, `513,292` accounts, `2,786` positives, base rate `0.005428`), but `metrics.json` trained `no_graph` on `features <= q40` / labels `(q40, q70]` (`510,598` accounts, `2,416` positives), whereas Phase 2 trained `rf_no_graph` on the validation window `features <= q55` / labels `(q55, q70]` (`512,393` accounts, `1,221` positives) so `<= q55` tuning and `(q55, q70]` validation stayed strictly disjoint from `(q70, q100]`.
 - **Fresh test (`data/LI-Small_Trans.csv`):** **no fresh test performed** (`data/LI-Small_Trans.csv` is not present on disk).
+
+### Phase 3: Tool-Choosing Agent (`agent_v2`) vs Template (`results/phase3_lock.json`, `results/phase3_eval.json`)
+
+- **Locked setup & pre-run amendments:** `40` paired cases (`seed=7`, `max_steps=5`, `gemini-3.1-flash-lite`, `\$0.50` cap). Pre-run amendments recorded before any locked-case output: (1) full-sentence claim prompt + placeholder rejection in `agent.critic`, (2) self-transfers and `"unconverted mix-currency sum"` shown in both arms, (3) exact current account ID ignored in `agent.critic` (other invented numbers still rejected), (4) `Assessment` (`<= 3` sentences, labeled `"not verified by the code critic"`) accepts `[E2, E6]` and `[E2][E6]`.
+- **Locked keep/drop rule:** Keep `agent_v2` only if human prefers it in `>= 27/40` pairs (ties excluded), `agent_supported_rate >= template_supported_rate` (including Assessment sentences), and failure rate `<= 5%`.
+- **Measured run (before human labeling):** `40/40` pairs completed (`199` calls, `194` live, `5` cached, `24` transient attempt errors, `\$0.03963` total cost incl. pilot, `1454.0s` total call latency), `1/40` (`2.5%`) agent failure, `0/40` memo leaks into prompts/claims.
+- **Decision:** **pending human labels** (`results/phase3_ab_labels.csv` has 40 blank pairs; answer key stays untracked in `results/phase3_ab_key.json`). Blinding is **partial** because the `Assessment (not verified by the code critic)` section appears only in `agent_v2`.
+- **Known limitation:** `retrieve_rules` keyword matching can return `R1 Circular flow` when the query contains `"layer"`.
 
 ### Agent & Critic Evaluation (`120` fixed accounts: `100` IBM + `20` synthetic memo, seed `7`, `gemini-3.1-flash-lite`)
 
