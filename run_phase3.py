@@ -171,10 +171,12 @@ def build_lock():
         "max_assessment_sentences": agent_v2.MAX_ASSESSMENT_SENTENCES,
         "cost_cap_usd": COST_CAP_USD,
         "pre_run_amendments": [
-            "Updated finish prompt example so claims state full factual statements instead of literal '- fact [E1]'.",
-            "Updated agent.critic to reject placeholder/empty claims with no factual content (applied to both arms).",
-            "Updated summary evidence in both arms to show self-transfers separately from non-self counterparties and mark sums as unconverted mix-currency.",
-            "Known limitation recorded (not tuned on pilot): retrieve_rules keyword matching can return R1 when query contains 'layer'.",
+            "Amendment 1: Updated finish prompt example so claims state full factual statements instead of literal '- fact [E1]'.",
+            "Amendment 1: Updated agent.critic to reject placeholder/empty claims with no factual content (applied to both arms).",
+            "Amendment 1: Updated summary evidence in both arms to show self-transfers separately from non-self counterparties and mark sums as unconverted mix-currency.",
+            "Amendment 1: Known limitation recorded (not tuned on pilot): retrieve_rules keyword matching can return R1 when query contains 'layer'.",
+            "Amendment 2: agent.critic ignores exact occurrences of the current account ID in both arms while still rejecting all other invented numbers.",
+            "Amendment 2: Assessment accepts both [E2, E6] and [E2][E6]; agent prompt requires exactly one [E#] per factual claim while keeping the one-ID rule in agent.critic.",
         ],
         "sample_meta": meta,
         "decision_rule": {
@@ -231,7 +233,7 @@ def _template_run(df_sub, graph, cutoff, case):
     elif in_d >= 3:
         ev["E5"] = agent.retrieve("fan-in many paying")[0]
     draft = agent.template_writer(ev)
-    kept, drop = agent.critic(draft, ev)
+    kept, drop = agent.critic(draft, ev, account=case["account"])
     return {
         "account": case["account"],
         "verdict": "REVIEW" if case["score"] > 0.5 else "LOW",

@@ -121,3 +121,42 @@ def test_critic_rejects_placeholder_claims_in_both_arms():
     assert res["claims_rejected"] == ["- fact [E1]"]
     assert "self-transfers" in res["evidence"]["E2"]
     assert "mix-currency" in res["evidence"]["E2"]
+
+
+def test_critic_ignores_exact_account_id_but_still_rejects_invented_numbers():
+    ev = {"E1": "model risk score 0.42", "E2": "117 outgoing transfers"}
+    acc = "12_800063D30"
+    draft = (
+        f"- Account {acc} has model risk score 0.42 [E1]\n"
+        "- Account 12 has model risk score 0.42 [E1]\n"
+        "- Account 99_800063D30 has model risk score 0.42 [E1]\n"
+        f"- Account {acc} has 999 outgoing transfers [E2]\n"
+        f"- Account {acc} has score 0.42 and 117 outgoing [E1][E2]"
+    )
+    keep, drop = agent.critic(draft, ev, account=acc)
+    assert keep == [f"- Account {acc} has model risk score 0.42 [E1]"]
+    assert len(drop) == 4
+
+
+def test_assessment_accepts_comma_separated_and_adjacent_ids():
+    df = _df()
+    cutoff = 100.0
+    df_cut = df.loc[df["ts"] <= cutoff]
+    graph = agent.EdgeIndex.from_frame(df, cutoff)
+    tb = agent_v2.ToolBox(df_cut, graph, "12_800063D30", 0.42, cutoff)
+    calls = {"n": 0}
+
+    class CommaAssessmentClient:
+        def generate(self, prompt, purpose):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return {"failed": False, "text": json.dumps({"action": "tool", "name": "get_account_summary", "args": {}})}
+            return {"failed": False, "text": json.dumps({
+                "action": "finish",
+                "claims": ["- Account 12_800063D30 has model risk score 0.42 [E1]."],
+                "assessment": "Uncertainty remains across outgoing and incoming patterns [E2, E3].",
+            })}
+
+    res = agent_v2.run_agent(tb, CommaAssessmentClient(), max_steps=5)
+    assert res["failed"] is False
+    assert res["claims_kept"] == ["- Account 12_800063D30 has model risk score 0.42 [E1]."]

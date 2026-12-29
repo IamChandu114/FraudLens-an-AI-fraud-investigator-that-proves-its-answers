@@ -136,7 +136,7 @@ def _agent_prompt(account, step, max_steps, history, evidence):
         "4) {\"action\":\"tool\",\"name\":\"retrieve_rules\",\"args\":{\"query\":\"...\"}}\n"
         "5) {\"action\":\"finish\",\"claims\":[\"- <complete factual statement restated from E1> [E1]\"],\"assessment\":\"Up to 3 sentences citing [E#] stating uncertainty. Do not state a verdict.\"}\n"
         "Rules:\n"
-        "- Gather evidence with tools first. Each claim MUST be a full factual statement from the evidence (never placeholder words like 'fact' or 'claim'), MUST end with exactly one [E#], and MUST reuse only numbers from that [E#].\n"
+        "- Gather evidence with tools first. Each claim MUST be a full factual statement from the evidence (never placeholder words like 'fact' or 'claim'), MUST cite exactly one [E#] (never two IDs like [E2][E3] or [E2, E3] on one claim), and MUST reuse only numbers from that [E#].\n"
         "- Assessment must be 1 to 3 sentences, cite one or more [E#] IDs, state uncertainty, and NEVER state a verdict.\n"
         "- Return JSON only.\n"
         "Evidence collected so far:\n" + json.dumps(evidence) + "\n"
@@ -218,13 +218,13 @@ def run_agent(toolbox, client, max_steps=MAX_STEPS):
         claims_list = [str(c).strip() for c in claims_raw if str(c).strip()]
 
     draft = "\n".join(claims_list)
-    code_kept, code_rejected = agent.critic(draft, toolbox.evidence)
+    code_kept, code_rejected = agent.critic(draft, toolbox.evidence, account=toolbox.account)
 
     assessment_text = str(assessment_raw or "").strip()
     assessment_sents = _split_sentences(assessment_text)
     if not assessment_sents or len(assessment_sents) > MAX_ASSESSMENT_SENTENCES:
         failure_reasons.append("invalid_assessment_sentence_count")
-    elif not re.search(r"\[E\d+\]", assessment_text):
+    elif not re.search(r"\[E\d+(?:\s*,\s*E\d+)*\]", assessment_text):
         failure_reasons.append("assessment_missing_evidence_id")
 
     verdict = "REVIEW" if toolbox.score > 0.5 else "LOW"

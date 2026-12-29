@@ -203,21 +203,25 @@ def has_factual_content(body):
     return len(meaningful) >= 2
 
 
-def critic(draft, ev):
+def critic(draft, ev, account=None):
     """Keep a line only when it cites exactly one real evidence id, uses only that id's numbers,
     and has non-placeholder factual content.
 
-    One id per line stops a claim from borrowing a number from a second fact.
-    This still does not check the meaning of the wording.
+    If ``account`` is provided, exact occurrences of that account ID are stripped
+    before checking numbers so account IDs containing digits are not treated as
+    invented numeric claims. One id per line stops a claim from borrowing a number
+    from a second fact. This still does not check the meaning of the wording.
     """
     keep, drop = [], []
     visible = {k: v for k, v in ev.items() if not str(k).startswith("_")}
+    acc_str = str(account) if account is not None else ""
     for line in filter(str.strip, draft.splitlines()):
         ids = re.findall(r"\[(E\d+)\]", line)
         body = re.sub(r"\[E\d+\]", "", line)
+        body_for_nums = body.replace(acc_str, "") if acc_str else body
         ok = (len(ids) == 1 and ids[0] in visible
               and has_factual_content(body)
-              and nums(body) <= nums(str(visible[ids[0]])))
+              and nums(body_for_nums) <= nums(str(visible[ids[0]])))
         (keep if ok else drop).append(line)
     return keep, drop
 
