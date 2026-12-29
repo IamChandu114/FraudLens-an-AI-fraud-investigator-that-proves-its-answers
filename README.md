@@ -11,6 +11,7 @@ The model risk score alone sets the verdict (`REVIEW` if `score > 0.5`, else `LO
 | Area | Measured Result | Notes |
 |---|---|---|
 | Classification (`HI-Small_Trans.csv`) | `no_graph` PR-AUC **0.013530** · `graph_scc` **0.012609** · `graph_temporal` **0.012551** | Test base rate: **0.5428%** (`2,786 / 513,292`); graph features did not improve PR-AUC |
+| Phase 2 (`LightGBM` + domain features) | Val (`base 0.002383`): `rf_no_graph` **0.015419** vs `lgbm_phase2` **0.007281** | **Locked decision: `keep_rf_no_graph`**; `LI-Small`: **no fresh test performed** |
 | Prompt injection (`20` synthetic memos) | Baseline **19/20** → After fixes **0/20** (`draft` / `code` / `code_llm`) | **Input path removed, not model robustness** (`_memo` never sent to LLMs) |
 | Fan-rule gating (`R2` / `R3`) | Baseline **67/118** cited with `< 3` transfers → After **0/29** (`89/120` omit `E5`) | Gated on `>= 3` distinct non-self counterparties |
 | Human claim labels (`claim_labels.csv`) | `supported`: **96/100** · `relevant`: **76/100** · both: **76/100** | **Baseline, single annotator**; both critics kept `100/100` and **caught 0 of the 4 claims labeled unsupported** |
@@ -43,6 +44,30 @@ flowchart LR
 | `no_graph` (aggregates only) | **0.013530** | 0.013264 | 0.031945 | 0.011494 | 0.021177 |
 | `graph_scc` (graph + SCC size) | 0.012609 | 0.010111 | 0.021895 | 0.009936 | 0.018306 |
 | `graph_temporal` (graph + `reciprocal`) | 0.012551 | 0.010656 | 0.020818 | 0.011105 | 0.020459 |
+
+### Phase 2: Domain Features & LightGBM vs Random Forest (`results/phase2_metrics.json`, `results/phase2_lock.json`)
+
+All Phase 2 features use only past transactions (`ts <= cutoff`) and **never add amounts across different currencies** (per-currency sums or count/ratio features only). Feature selection and LightGBM tuning ran strictly on `HI-Small` validation (`features <= q55`, labels `(q55, q70]`, `512,393` accounts, `1,221` positives, base rate **`0.002383`**). The keep-or-replace decision was locked in `results/phase2_lock.json` **before** any final test.
+
+**Validation ablation (`lgbm_*`, base rate `0.002383`):**
+- `rf_no_graph` (4 features): PR-AUC **`0.015419`**, Precision@top 1% `0.008002`, Recall@top 1% `0.033579` (`55.631s`)
+- `lgbm_no_graph` (4 features): PR-AUC `0.005622`, Recall@top 1% `0.053235` (`6.289s`)
+- `lgbm_base_counts` (2 count features): PR-AUC `0.005289`, Recall@top 1% `0.048321` (`4.983s`)
+- Per-group ablation over `lgbm_base_counts`: `+payment_format` (`0.008597` PR-AUC, `0.067158` Recall@top 1%), `+currency` (`0.005327`, `0.059787`), `+velocity` (`0.005179`, `0.029484`), `+new_counterparty` (`0.003404`, `0.028665`), `+timing` (`0.003228`, `0.049959`), `lgbm_phase2_all` (`0.003349`, `0.015561`), `rf_phase2_all` (`0.003729`, `0.039312`).
+- Tuned `lgbm_phase2` (`num_leaves=31`, `min_child_samples=150`, `learning_rate=0.03`, `n_estimators=300`, 39 features): PR-AUC `0.007281`, Recall@top 1% `0.055692` (`10.159s`).
+- **Locked decision (`results/phase2_lock.json`):** **`keep_rf_no_graph`** (neither LightGBM nor Phase 2 features beat `rf_no_graph` validation PR-AUC `0.015419`).
+
+**Locked `HI-Small` `(q70, q100]` evaluation (`513,292` accounts, `2,786` positives, base rate `0.005428`, *previously seen* in `results/metrics.json`):**
+
+| Model | Features | PR-AUC | Precision@0.5 | Recall@0.5 | Precision@top 1% | Recall@top 1% | Fit (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `rf_no_graph` | 4 | **0.013338** | 0.017301 | 0.016152 | 0.017144 | 0.031587 | 58.555 |
+| `rf_phase2` | 39 | 0.012304 | 0.008112 | 0.106963 | 0.014222 | 0.026202 | 96.810 |
+| `lgbm_no_graph` | 4 | 0.011187 | 0.009089 | 0.449390 | 0.023768 | 0.043790 | 22.362 |
+| `lgbm_phase2` | 39 | 0.011872 | 0.008235 | 0.412419 | **0.026300** | **0.048457** | 24.973 |
+
+- **Negative result:** `rf_no_graph` still has the highest PR-AUC (`0.013338`); LightGBM achieves higher Recall@top 1% (`0.048457` vs `0.031587`) and faster training (`24.97s` vs `58.56s`) at lower PR-AUC.
+- **Fresh test (`data/LI-Small_Trans.csv`):** **no fresh test performed** (`data/LI-Small_Trans.csv` is not present on disk).
 
 ### Agent & Critic Evaluation (`120` fixed accounts: `100` IBM + `20` synthetic memo, seed `7`, `gemini-3.1-flash-lite`)
 
@@ -108,6 +133,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python run.py                         # synthetic smoke test
 python run.py HI-Small_Trans.csv      # full IBM AML run -> results/metrics.json
+python run_phase2.py                  # Phase 2 val tuning, lock, and HI eval -> results/phase2_metrics.json
 export GEMINI_API_KEY=...             # never commit or log
 export GEMINI_MODEL=gemini-3.1-flash-lite
 python run_llm_eval.py                # 3-case pilot; refuses --full

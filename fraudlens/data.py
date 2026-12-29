@@ -51,13 +51,14 @@ def _canon_header(header):
     return canon
 
 
-def load_ibm(path):
+def load_ibm(path, include_meta=False):
     """Read an IBM AML transaction file into the internal schema.
 
     Account ids are ``{bank}_{account}`` because account numbers are only unique
     inside a bank. The Kaggle file names both account columns ``Account``; either
     that raw header or pandas' ``Account.1`` rename is accepted. Amounts are not
-    converted across currencies.
+    converted across currencies. When ``include_meta=True``, also includes
+    ``pay_cur``, ``rec_cur``, ``pay_fmt``, and ``amount_received``.
     """
     with open(path, newline="", encoding="utf-8") as handle:
         header = [c.strip() for c in next(csv.reader(handle))]
@@ -92,13 +93,23 @@ def load_ibm(path):
     dst_c = pd.Series(both[n:]).reset_index(drop=True)
     # datetime64[ns] -> unix seconds without depending on Series.view
     ts_s = ts.to_numpy(dtype="datetime64[ns]").astype("int64") / 1e9
-    df = pd.DataFrame({
+    frame_data = {
         "ts": ts_s,
         "src": src_c,
         "dst": dst_c,
         "amount": paid.to_numpy(dtype=np.float64),
         "label": labels.to_numpy(dtype=np.int8),
-    })
+    }
+    if include_meta:
+        frame_data["pay_cur"] = pd.Categorical(raw["Payment Currency"].astype(str)) if "Payment Currency" in raw.columns else pd.Categorical(["Unknown"] * n)
+        frame_data["rec_cur"] = pd.Categorical(raw["Receiving Currency"].astype(str)) if "Receiving Currency" in raw.columns else pd.Categorical(["Unknown"] * n)
+        frame_data["pay_fmt"] = pd.Categorical(raw["Payment Format"].astype(str)) if "Payment Format" in raw.columns else pd.Categorical(["Unknown"] * n)
+        if "Amount Received" in raw.columns:
+            rec_amt = pd.to_numeric(raw["Amount Received"], errors="coerce").fillna(0.0).to_numpy(dtype=np.float64)
+        else:
+            rec_amt = paid.to_numpy(dtype=np.float64)
+        frame_data["amount_received"] = rec_amt
+    df = pd.DataFrame(frame_data)
     self_n = int((src_c.cat.codes.to_numpy() == dst_c.cat.codes.to_numpy()).sum())
     pay_cur = (raw["Payment Currency"].astype(str).value_counts().to_dict()
                if "Payment Currency" in raw.columns else {})

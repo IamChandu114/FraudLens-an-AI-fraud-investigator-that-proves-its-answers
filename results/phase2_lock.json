@@ -1,0 +1,63 @@
+{
+  "seed": 0,
+  "split": {
+    "t1_q35": 1662152400.0,
+    "t2_q55": 1662424560.0,
+    "t3_q70": 1662562500.0
+  },
+  "decision_from_validation": "keep_rf_no_graph",
+  "criterion": "Replace rf_no_graph only if validation PR-AUC improves by >= 0.002",
+  "rf_no_graph_val_pr_auc": 0.015419,
+  "best_phase2_val_pr_auc": 0.007281,
+  "positive_groups_on_val": [
+    "currency",
+    "payment_format"
+  ],
+  "locked_phase2_cols": [
+    "out_n",
+    "in_n",
+    "out_n_pay_cur",
+    "in_n_rec_cur",
+    "out_fx_mismatch_n",
+    "out_fx_mismatch_frac",
+    "out_amt_mismatch_n",
+    "out_amt_mismatch_frac",
+    "cur_out_n_us_dollar",
+    "cur_out_sum_us_dollar",
+    "cur_in_n_us_dollar",
+    "cur_out_n_euro",
+    "cur_out_sum_euro",
+    "cur_in_n_euro",
+    "cur_out_n_swiss_franc",
+    "cur_out_sum_swiss_franc",
+    "cur_in_n_swiss_franc",
+    "cur_out_n_yuan",
+    "cur_out_sum_yuan",
+    "cur_in_n_yuan",
+    "cur_out_n_bitcoin",
+    "cur_out_sum_bitcoin",
+    "cur_in_n_bitcoin",
+    "fmt_out_n_cheque",
+    "fmt_out_frac_cheque",
+    "fmt_out_n_credit_card",
+    "fmt_out_frac_credit_card",
+    "fmt_out_n_ach",
+    "fmt_out_frac_ach",
+    "fmt_out_n_cash",
+    "fmt_out_frac_cash",
+    "fmt_out_n_reinvestment",
+    "fmt_out_frac_reinvestment",
+    "fmt_out_n_wire",
+    "fmt_out_frac_wire",
+    "fmt_out_n_bitcoin",
+    "fmt_out_frac_bitcoin",
+    "self_tx_n",
+    "self_tx_frac"
+  ],
+  "locked_lgbm_params": {
+    "num_leaves": 31,
+    "min_child_samples": 150,
+    "learning_rate": 0.03,
+    "n_estimators": 300
+  }
+}
