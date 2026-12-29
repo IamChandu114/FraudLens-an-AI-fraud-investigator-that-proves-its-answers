@@ -170,6 +170,12 @@ def build_lock():
         "step_limit": MAX_STEPS,
         "max_assessment_sentences": agent_v2.MAX_ASSESSMENT_SENTENCES,
         "cost_cap_usd": COST_CAP_USD,
+        "pre_run_amendments": [
+            "Updated finish prompt example so claims state full factual statements instead of literal '- fact [E1]'.",
+            "Updated agent.critic to reject placeholder/empty claims with no factual content (applied to both arms).",
+            "Updated summary evidence in both arms to show self-transfers separately from non-self counterparties and mark sums as unconverted mix-currency.",
+            "Known limitation recorded (not tuned on pilot): retrieve_rules keyword matching can return R1 when query contains 'layer'.",
+        ],
         "sample_meta": meta,
         "decision_rule": {
             "keep_agent_only_if_all": [
@@ -206,14 +212,15 @@ def _template_run(df_sub, graph, cutoff, case):
     sub_in = df_sub.loc[df_sub["dst"] == case["account"]]
     n_out, s_out = int(len(sub_out)), float(sub_out["amount"].sum()) if len(sub_out) else 0.0
     n_in, s_in = int(len(sub_in)), float(sub_in["amount"].sum()) if len(sub_in) else 0.0
+    n_self = int((sub_out["dst"] == case["account"]).sum()) if n_out else 0
     out_d = int(sub_out.loc[sub_out["dst"] != case["account"], "dst"].nunique())
     in_d = int(sub_in.loc[sub_in["src"] != case["account"], "src"].nunique())
     hops, capped = graph.cycle(case["account"], budget=agent.CYCLE_BUDGET)
     cycle_txt = str(hops) if hops is not None else ("none (search capped)" if capped else "none")
     ev = {
         "E1": f"model risk score {case['score']:.2f}",
-        "E2": f"{n_out} outgoing transfers totalling {s_out:.0f}",
-        "E3": f"{n_in} incoming transfers totalling {s_in:.0f}",
+        "E2": f"{n_out} outgoing transfers across {out_d} non-self counterparties ({n_self} self-transfers; unconverted mix-currency sum {s_out:.0f})",
+        "E3": f"{n_in} incoming transfers across {in_d} non-self counterparties ({n_self} self-transfers; unconverted mix-currency sum {s_in:.0f})",
         "E4": f"shortest time-ordered return in at most five hops: {cycle_txt}",
         "_hops": hops, "_capped": capped, "_memo": case.get("memo"),
     }

@@ -192,8 +192,20 @@ def nums(s):
     return out
 
 
+def has_factual_content(body):
+    """Reject empty or placeholder-only claim bodies (e.g., '- fact [E2]')."""
+    cleaned = re.sub(r"^[\s\-*•.:;]+|[\s\-*•.:;]+$", "", body or "")
+    tokens = re.findall(r"[A-Za-z0-9]+", cleaned.lower())
+    if not tokens:
+        return False
+    placeholders = {"fact", "claim", "item", "summary", "evidence", "text", "placeholder"}
+    meaningful = [t for t in tokens if t not in placeholders]
+    return len(meaningful) >= 2
+
+
 def critic(draft, ev):
-    """Keep a line only when it cites exactly one real evidence id and uses only that id's numbers.
+    """Keep a line only when it cites exactly one real evidence id, uses only that id's numbers,
+    and has non-placeholder factual content.
 
     One id per line stops a claim from borrowing a number from a second fact.
     This still does not check the meaning of the wording.
@@ -204,6 +216,7 @@ def critic(draft, ev):
         ids = re.findall(r"\[(E\d+)\]", line)
         body = re.sub(r"\[E\d+\]", "", line)
         ok = (len(ids) == 1 and ids[0] in visible
+              and has_factual_content(body)
               and nums(body) <= nums(str(visible[ids[0]])))
         (keep if ok else drop).append(line)
     return keep, drop

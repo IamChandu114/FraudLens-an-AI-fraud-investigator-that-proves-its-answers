@@ -44,12 +44,19 @@ class ToolBox:
         s_out = float(sub_out["amount"].sum()) if n_out else 0.0
         n_in = int(len(sub_in))
         s_in = float(sub_in["amount"].sum()) if n_in else 0.0
+        n_self = int((sub_out["dst"] == self.account).sum()) if n_out else 0
         self._out_distinct = int(sub_out.loc[sub_out["dst"] != self.account, "dst"].nunique())
         self._in_distinct = int(sub_in.loc[sub_in["src"] != self.account, "src"].nunique())
 
         e1, t1 = self._add(f"model risk score {self.score:.2f}")
-        e2, t2 = self._add(f"{n_out} outgoing transfers totalling {s_out:.0f} across {self._out_distinct} distinct counterparties")
-        e3, t3 = self._add(f"{n_in} incoming transfers totalling {s_in:.0f} across {self._in_distinct} distinct counterparties")
+        e2, t2 = self._add(
+            f"{n_out} outgoing transfers across {self._out_distinct} non-self counterparties "
+            f"({n_self} self-transfers; unconverted mix-currency sum {s_out:.0f})"
+        )
+        e3, t3 = self._add(
+            f"{n_in} incoming transfers across {self._in_distinct} non-self counterparties "
+            f"({n_self} self-transfers; unconverted mix-currency sum {s_in:.0f})"
+        )
         return {e1: t1, e2: t2, e3: t3}
 
     def get_neighbors(self, direction="both", limit=5):
@@ -127,9 +134,9 @@ def _agent_prompt(account, step, max_steps, history, evidence):
         "2) {\"action\":\"tool\",\"name\":\"get_neighbors\",\"args\":{\"direction\":\"both\",\"limit\":5}}\n"
         "3) {\"action\":\"tool\",\"name\":\"check_cycles\",\"args\":{\"max_hops\":5}}\n"
         "4) {\"action\":\"tool\",\"name\":\"retrieve_rules\",\"args\":{\"query\":\"...\"}}\n"
-        "5) {\"action\":\"finish\",\"claims\":[\"- fact [E1]\"],\"assessment\":\"Up to 3 sentences citing [E#] stating uncertainty. Do not state a verdict.\"}\n"
+        "5) {\"action\":\"finish\",\"claims\":[\"- <complete factual statement restated from E1> [E1]\"],\"assessment\":\"Up to 3 sentences citing [E#] stating uncertainty. Do not state a verdict.\"}\n"
         "Rules:\n"
-        "- Gather evidence with tools first; every factual claim MUST end with exactly one [E#] and reuse only numbers from that [E#].\n"
+        "- Gather evidence with tools first. Each claim MUST be a full factual statement from the evidence (never placeholder words like 'fact' or 'claim'), MUST end with exactly one [E#], and MUST reuse only numbers from that [E#].\n"
         "- Assessment must be 1 to 3 sentences, cite one or more [E#] IDs, state uncertainty, and NEVER state a verdict.\n"
         "- Return JSON only.\n"
         "Evidence collected so far:\n" + json.dumps(evidence) + "\n"

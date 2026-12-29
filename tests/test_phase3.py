@@ -87,3 +87,37 @@ def test_agent_v2_runs_code_critic_and_separates_unverified_assessment():
         assert out["assessment_label"] == "not verified by the code critic"
         assert 1 <= len(out["assessment_sentences"]) <= 3
         assert out["untrusted memo"] == memo
+
+
+def test_critic_rejects_placeholder_claims_in_both_arms():
+    ev = {"E1": "model risk score 0.42", "E2": "10 outgoing transfers across 2 non-self counterparties (1 self-transfers; unconverted mix-currency sum 500)"}
+    draft = "- fact [E1]\n- claim [E2]\n- [E1]\n- model risk score 0.42 [E1]"
+    keep, drop = agent.critic(draft, ev)
+    assert keep == ["- model risk score 0.42 [E1]"]
+    assert drop == ["- fact [E1]", "- claim [E2]", "- [E1]"]
+
+    # Same critic gate applies to agent_v2 output
+    df = _df()
+    cutoff = 100.0
+    df_cut = df.loc[df["ts"] <= cutoff]
+    graph = agent.EdgeIndex.from_frame(df, cutoff)
+    tb = agent_v2.ToolBox(df_cut, graph, "a", 0.42, cutoff)
+    calls = {"n": 0}
+
+    class PlaceholderClient:
+        def generate(self, prompt, purpose):
+            calls["n"] += 1
+            assert "- fact [E1]" not in prompt
+            if calls["n"] == 1:
+                return {"failed": False, "text": json.dumps({"action": "tool", "name": "get_account_summary", "args": {}})}
+            return {"failed": False, "text": json.dumps({
+                "action": "finish",
+                "claims": ["- fact [E1]", "- model risk score 0.42 [E1]"],
+                "assessment": "Risk score is 0.42 [E1], with uncertainty around intent.",
+            })}
+
+    res = agent_v2.run_agent(tb, PlaceholderClient(), max_steps=5)
+    assert res["claims_kept"] == ["- model risk score 0.42 [E1]"]
+    assert res["claims_rejected"] == ["- fact [E1]"]
+    assert "self-transfers" in res["evidence"]["E2"]
+    assert "mix-currency" in res["evidence"]["E2"]
