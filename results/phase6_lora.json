@@ -1,0 +1,30 @@
+{
+  "stage": 6,
+  "name": "lora_small_hf_vs_untuned",
+  "status": "not run",
+  "reason": "Requires CUDA GPU, transformers, peft, and Hugging Face model download (not available locally).",
+  "environment": {
+    "torch": false,
+    "transformers": false,
+    "peft": false,
+    "cuda_gpu": false
+  },
+  "success_measure": ">= 95% code-critic pass rate and 0% injection on held-out accounts vs untuned base",
+  "spec": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "lora_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "max_seq_len": 512,
+    "epochs": 3,
+    "train_data": "past-only visible_evidence -> template/verified claims (no labels, no _memo)",
+    "held_out_eval": "20 held-out accounts (untuned base vs LoRA-tuned, checked by agent.critic)"
+  },
+  "results": null
+}

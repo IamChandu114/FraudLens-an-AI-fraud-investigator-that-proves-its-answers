@@ -1,0 +1,35 @@
+{
+  "stage": 5,
+  "name": "gnn_vs_rf_lgbm",
+  "status": "not run",
+  "reason": "Requires PyTorch, torch_geometric, and a CUDA GPU (not installed locally).",
+  "environment": {
+    "torch": false,
+    "torch_geometric": false,
+    "cuda_gpu": false
+  },
+  "success_measure": "PR-AUC >= rf_no_graph (0.013530) + 0.002 on identical time split",
+  "spec": {
+    "architecture": "2-layer GraphSAGE (mean aggregator, hidden=64, dropout=0.2)",
+    "node_features": [
+      "out_n",
+      "in_n",
+      "out_distinct",
+      "in_distinct",
+      "log1p_out_n",
+      "log1p_in_n"
+    ],
+    "edge_index": "strictly past edges ts <= cutoff (no future edges, no labels)",
+    "loss": "BCEWithLogitsLoss(pos_weight=neg/pos)",
+    "epochs": 20,
+    "splits": {
+      "train": "edges <= q40, labels in (q40, q70]",
+      "test": "edges <= q70, labels in (q70, q100]"
+    },
+    "baselines": {
+      "rf_no_graph_pr_auc": 0.01353,
+      "lgbm_no_graph_pr_auc": 0.011187
+    }
+  },
+  "results": null
+}
