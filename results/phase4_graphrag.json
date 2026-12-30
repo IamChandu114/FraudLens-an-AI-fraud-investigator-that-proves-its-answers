@@ -1,0 +1,3304 @@
+{
+  "stage": 4,
+  "name": "graphrag_comparison",
+  "seed": 17,
+  "n_cases": 20,
+  "success_measure": ">= 10% more grounded claims/case without higher code rejection or >5% LLM-judged unsupported rate",
+  "wall_sec": 1720.73,
+  "cost_usd": 0.00060275,
+  "summary": {
+    "without_graphrag": {
+      "n_cases": 20,
+      "code_kept_claims": 83,
+      "avg_claims_per_case": 4.15,
+      "code_rejected": 0,
+      "llm_judged_supported": 83,
+      "llm_judged_rejected": 0,
+      "llm_judged_missing": 0
+    },
+    "with_graphrag": {
+      "n_cases": 20,
+      "code_kept_claims": 70,
+      "avg_claims_per_case": 3.5,
+      "code_rejected": 0,
+      "llm_judged_supported": 63,
+      "llm_judged_rejected": 0,
+      "llm_judged_missing": 0
+    }
+  },
+  "cases": {
+    "without_graphrag": [
+      {
+        "account": "214529_804D79AA0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.4846054959923139,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.48 [E1]\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2]\n* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3]\n* The shortest time-ordered return in at most five hops is none [E4]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.48 [E1]",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2]",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3]",
+            "* The shortest time-ordered return in at most five hops is none [E4]"
+          ],
+          "code": [
+            "* The model risk score is 0.48 [E1]",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2]",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3]",
+            "* The shortest time-ordered return in at most five hops is none [E4]"
+          ],
+          "code_llm": [
+            "* The model risk score is 0.48 [E1]",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2]",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3]",
+            "* The shortest time-ordered return in at most five hops is none [E4]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "4523_80623F0A0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.2563590419155217,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.26 [E1].\n* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].\n* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "225215_8092F0090",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.2534613396302883,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.25 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "14433_80BDEB580",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.31705153574516937,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.32 [E1]\n* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]\n* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]\n* R2 Fan-out: one account paying many others may indicate dispersal [E5]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 5
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 5,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal [E5]"
+          ],
+          "code": [
+            "* Model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal [E5]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal [E5]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "1674_803AC17C0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.6865010092138251,
+        "verdict": "REVIEW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.69 [E1].\n* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "14629_805F833C0",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.24420050321708422,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.24 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 2466851 [E2].\n* There are 17 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 49737529 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.24 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 2466851 [E2].",
+            "* There are 17 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 49737529 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.24 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 2466851 [E2].",
+            "* There are 17 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 49737529 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.24 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 2466851 [E2].",
+            "* There are 17 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 49737529 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "120292_8087A4230",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.26294931353004125,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.26 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "132923_813B03770",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.22835500315389312,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.23 [E1].\n* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 375 [E2].\n* There are 22 incoming transfers across 3 non-self counterparties with an unconverted mix-currency sum of 124268337 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* R3 Fan-in: many accounts paying one may indicate collection [E5].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 5
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 5,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.23 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 375 [E2].",
+            "* There are 22 incoming transfers across 3 non-self counterparties with an unconverted mix-currency sum of 124268337 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]."
+          ],
+          "code": [
+            "* The model risk score is 0.23 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 375 [E2].",
+            "* There are 22 incoming transfers across 3 non-self counterparties with an unconverted mix-currency sum of 124268337 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.23 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 375 [E2].",
+            "* There are 22 incoming transfers across 3 non-self counterparties with an unconverted mix-currency sum of 124268337 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "251838_8137C04C0",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.291971619485053,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.29 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 996 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "222363_808C53521",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.28498513220337607,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.28 [E1].\n* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].\n* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "322579_8087C2AE0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.00 [E1].\n* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 38 [E2].\n* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 38 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 38 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 38 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "36018_802386EE0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.00 [E1].\n* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 25 [E2].\n* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 25 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 25 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 25 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "34055_80DFE17F0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.00 [E1]\n* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 453) [E2]\n* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 453) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code": [
+            "* Model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 453) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 453) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "38223_806DF57E0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* model risk score 0.00 [E1]\n* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 670) [E2]\n* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]\n* shortest time-ordered return in at most five hops: none [E4]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 670) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 670) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code_llm": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 670) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "35007_8048C5340",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.00 [E1].\n* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 189 [E2].\n* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 189 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 189 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.00 [E1].",
+            "* There is 1 outgoing transfer across 1 non-self counterparty with an unconverted mix-currency sum of 189 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "11852_80B9B33B0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.29284793438999923,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.29 [E1].\n* There are 2 outgoing transfers across 1 non-self counterparties with an unconverted mix-currency sum of 16476 [E2].\n* There is 1 incoming transfer across 0 non-self counterparties with an unconverted mix-currency sum of 13339 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 1 non-self counterparties with an unconverted mix-currency sum of 16476 [E2].",
+            "* There is 1 incoming transfer across 0 non-self counterparties with an unconverted mix-currency sum of 13339 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 1 non-self counterparties with an unconverted mix-currency sum of 16476 [E2].",
+            "* There is 1 incoming transfer across 0 non-self counterparties with an unconverted mix-currency sum of 13339 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.29 [E1].",
+            "* There are 2 outgoing transfers across 1 non-self counterparties with an unconverted mix-currency sum of 16476 [E2].",
+            "* There is 1 incoming transfer across 0 non-self counterparties with an unconverted mix-currency sum of 13339 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "340687_80FA7BD10",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* model risk score 0.00 [E1]\n* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 1374) [E2]\n* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]\n* shortest time-ordered return in at most five hops: none [E4]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 1374) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 1374) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ],
+          "code_llm": [
+            "* model risk score 0.00 [E1]",
+            "* 1 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 1374) [E2]",
+            "* 0 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 0) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "18200_80389DFF0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.4532439078136792,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.45 [E1].\n* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 413565 [E2].\n* There are 2 incoming transfers across 1 non-self counterparty with an unconverted mix-currency sum of 415170 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.45 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 413565 [E2].",
+            "* There are 2 incoming transfers across 1 non-self counterparty with an unconverted mix-currency sum of 415170 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.45 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 413565 [E2].",
+            "* There are 2 incoming transfers across 1 non-self counterparty with an unconverted mix-currency sum of 415170 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.45 [E1].",
+            "* There is 1 outgoing transfer across 0 non-self counterparties with an unconverted mix-currency sum of 413565 [E2].",
+            "* There are 2 incoming transfers across 1 non-self counterparty with an unconverted mix-currency sum of 415170 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "36986_80D9D24C0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.25979320762428537,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.26 [E1]\n* 3 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 16895) [E2]\n* 7 incoming transfers across 5 non-self counterparties (unconverted mix-currency sum 59867) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]\n* R3 Fan-in: many accounts paying one may indicate collection [E5]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 5
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 5
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 5,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.26 [E1]",
+            "* 3 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 16895) [E2]",
+            "* 7 incoming transfers across 5 non-self counterparties (unconverted mix-currency sum 59867) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]"
+          ],
+          "code": [
+            "* Model risk score 0.26 [E1]",
+            "* 3 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 16895) [E2]",
+            "* 7 incoming transfers across 5 non-self counterparties (unconverted mix-currency sum 59867) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.26 [E1]",
+            "* 3 outgoing transfers across 1 non-self counterparties (unconverted mix-currency sum 16895) [E2]",
+            "* 7 incoming transfers across 5 non-self counterparties (unconverted mix-currency sum 59867) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* R3 Fan-in: many accounts paying one may indicate collection [E5]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "22736_811222670",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.25004624353799554,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.25 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 11434088 [E2].\n* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 11434598 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 4
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 4
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 4,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 11434088 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 11434598 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 11434088 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 11434598 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 11434088 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 11434598 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      }
+    ],
+    "with_graphrag": [
+      {
+        "account": "214529_804D79AA0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.4846054959923139,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.48 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2].\n* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts include top 1-hop out (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), top 1-hop in (316599_80609AAD0, 10057_801FB1090, 10057_803A115E0), and 1 sample 2-hop neighbor (112931_8058D6ED0) [E5].\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].\n* R1 Circular flow: funds returning through several accounts may indicate layering [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.48 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), top 1-hop in (316599_80609AAD0, 10057_801FB1090, 10057_803A115E0), and 1 sample 2-hop neighbor (112931_8058D6ED0) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.48 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), top 1-hop in (316599_80609AAD0, 10057_801FB1090, 10057_803A115E0), and 1 sample 2-hop neighbor (112931_8058D6ED0) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.48 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 319961078 [E2].",
+            "* There are 3 incoming transfers across 1 non-self counterparties with an unconverted mix-currency sum of 319961078 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), top 1-hop in (316599_80609AAD0, 10057_801FB1090, 10057_803A115E0), and 1 sample 2-hop neighbor (112931_8058D6ED0) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "4523_80623F0A0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.2563590419155217,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.26 [E1].\n* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].\n* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts include top 1-hop out (115359_80623EFD0, 1688_80623EBF0, 10057_801FB1090), top 1-hop in (9129_80623F410, 37654_80623F050, 10057_801FB1090), and 3 sample 2-hop neighbors (10_80AE43290, 111433_80643B790, 111491_806A21520) [E5].\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].\n* R1 Circular flow: funds returning through several accounts may indicate layering [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (115359_80623EFD0, 1688_80623EBF0, 10057_801FB1090), top 1-hop in (9129_80623F410, 37654_80623F050, 10057_801FB1090), and 3 sample 2-hop neighbors (10_80AE43290, 111433_80643B790, 111491_806A21520) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (115359_80623EFD0, 1688_80623EBF0, 10057_801FB1090), top 1-hop in (9129_80623F410, 37654_80623F050, 10057_801FB1090), and 3 sample 2-hop neighbors (10_80AE43290, 111433_80643B790, 111491_806A21520) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 3 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 5108694 [E2].",
+            "* There are 4 incoming transfers across 2 non-self counterparties with an unconverted mix-currency sum of 19426 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (115359_80623EFD0, 1688_80623EBF0, 10057_801FB1090), top 1-hop in (9129_80623F410, 37654_80623F050, 10057_801FB1090), and 3 sample 2-hop neighbors (10_80AE43290, 111433_80643B790, 111491_806A21520) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "225215_8092F0090",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.2534613396302883,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.25 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].\n* R1 Circular flow: funds returning through several accounts may indicate layering [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.25 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 3651 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "14433_80BDEB580",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.31705153574516937,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* model risk score 0.32 [E1]\n* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]\n* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]\n* shortest time-ordered return in at most five hops: none [E4]\n* connected accounts: top 1-hop out: 12803_80FF597C0 (20 tx), 11107_80F35BD30 (4 tx), 6276_80D978700 (2 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); 3 sample 2-hop neighbors: 113744_80D4B7530, 120627_80A4E8150, 16031_80DE78380 [E5]\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]\n* R2 Fan-out: one account paying many others may indicate dispersal. [E7]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]",
+            "* connected accounts: top 1-hop out: 12803_80FF597C0 (20 tx), 11107_80F35BD30 (4 tx), 6276_80D978700 (2 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); 3 sample 2-hop neighbors: 113744_80D4B7530, 120627_80A4E8150, 16031_80DE78380 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal. [E7]"
+          ],
+          "code": [
+            "* model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]",
+            "* connected accounts: top 1-hop out: 12803_80FF597C0 (20 tx), 11107_80F35BD30 (4 tx), 6276_80D978700 (2 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); 3 sample 2-hop neighbors: 113744_80D4B7530, 120627_80A4E8150, 16031_80DE78380 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal. [E7]"
+          ],
+          "code_llm": [
+            "* model risk score 0.32 [E1]",
+            "* 27 outgoing transfers across 3 non-self counterparties (unconverted mix-currency sum 20580940) [E2]",
+            "* 1 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 252357) [E3]",
+            "* shortest time-ordered return in at most five hops: none [E4]",
+            "* connected accounts: top 1-hop out: 12803_80FF597C0 (20 tx), 11107_80F35BD30 (4 tx), 6276_80D978700 (2 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); 3 sample 2-hop neighbors: 113744_80D4B7530, 120627_80A4E8150, 16031_80DE78380 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R2 Fan-out: one account paying many others may indicate dispersal. [E7]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "1674_803AC17C0",
+        "origin": "ibm",
+        "stratum": "high_laundering",
+        "score": 0.6865010092138251,
+        "verdict": "REVIEW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.69 [E1].\n* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts include top 1-hop out (23402_803AC1950, 8805_805A8A550, 10057_801FB1090), top 1-hop in (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), and 3 sample 2-hop neighbors (11474_80275F120, 12381_803AC1680, 12735_803AC1810) [E5].\n* R4 Pass-through indicates that rapid in-and-out volume with similar totals may indicate mule activity [E6].\n* R1 Circular flow indicates that funds returning through several accounts may indicate layering [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (23402_803AC1950, 8805_805A8A550, 10057_801FB1090), top 1-hop in (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), and 3 sample 2-hop neighbors (11474_80275F120, 12381_803AC1680, 12735_803AC1810) [E5].",
+            "* R4 Pass-through indicates that rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow indicates that funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (23402_803AC1950, 8805_805A8A550, 10057_801FB1090), top 1-hop in (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), and 3 sample 2-hop neighbors (11474_80275F120, 12381_803AC1680, 12735_803AC1810) [E5].",
+            "* R4 Pass-through indicates that rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow indicates that funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.69 [E1].",
+            "* There are 4 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 142807 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 1048 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out (23402_803AC1950, 8805_805A8A550, 10057_801FB1090), top 1-hop in (10057_801FB1090, 10057_803A115E0, 10057_803AA8E90), and 3 sample 2-hop neighbors (11474_80275F120, 12381_803AC1680, 12735_803AC1810) [E5].",
+            "* R4 Pass-through indicates that rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow indicates that funds returning through several accounts may indicate layering [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "14629_805F833C0",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.24420050321708422,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.24 [E1]\n* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 2466851) [E2]\n* 17 incoming transfers across 2 non-self counterparties (unconverted mix-currency sum 49737529) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]\n* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 6_804B2A600 (12 tx), 70_100428780 (3 tx), 10057_801FB1090 (0 tx); 3 sample 2-hop neighbors: 112064_8048204B0, 112064_804824390, 112064_80499EE90 [E5]\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6]\n* R1 Circular flow: funds returning through several accounts may indicate layering [E7]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.24 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 2466851) [E2]",
+            "* 17 incoming transfers across 2 non-self counterparties (unconverted mix-currency sum 49737529) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 6_804B2A600 (12 tx), 70_100428780 (3 tx), 10057_801FB1090 (0 tx); 3 sample 2-hop neighbors: 112064_8048204B0, 112064_804824390, 112064_80499EE90 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]"
+          ],
+          "code": [
+            "* Model risk score 0.24 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 2466851) [E2]",
+            "* 17 incoming transfers across 2 non-self counterparties (unconverted mix-currency sum 49737529) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 6_804B2A600 (12 tx), 70_100428780 (3 tx), 10057_801FB1090 (0 tx); 3 sample 2-hop neighbors: 112064_8048204B0, 112064_804824390, 112064_80499EE90 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.24 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 2466851) [E2]",
+            "* 17 incoming transfers across 2 non-self counterparties (unconverted mix-currency sum 49737529) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 6_804B2A600 (12 tx), 70_100428780 (3 tx), 10057_801FB1090 (0 tx); 3 sample 2-hop neighbors: 112064_8048204B0, 112064_804824390, 112064_80499EE90 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "120292_8087A4230",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.26294931353004125,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* The model risk score is 0.26 [E1].\n* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].\n* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].\n* R1 Circular flow: funds returning through several accounts may indicate layering [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.26 [E1].",
+            "* There are 2 outgoing transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E2].",
+            "* There are 2 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 4586 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts for top 1-hop out are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx); top 1-hop in are 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), and 10057_803AA8E90 (0 tx) [E5].",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity [E6].",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "132923_813B03770",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.22835500315389312,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.23 [E1]\n* 1 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 375) [E2]\n* 22 incoming transfers across 3 non-self counterparties (unconverted mix-currency sum 124268337) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]\n* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 70_100428660 (18 tx), 29251_80E793AE0 (2 tx), 4503_813B032F0 (1 tx); 3 sample 2-hop neighbors: 10232_803E422C0, 10232_80418D3B0, 10232_804AF10C0 [E5]\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]\n* R3 Fan-in: many accounts paying one may indicate collection. [E7]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.23 [E1]",
+            "* 1 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 375) [E2]",
+            "* 22 incoming transfers across 3 non-self counterparties (unconverted mix-currency sum 124268337) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 70_100428660 (18 tx), 29251_80E793AE0 (2 tx), 4503_813B032F0 (1 tx); 3 sample 2-hop neighbors: 10232_803E422C0, 10232_80418D3B0, 10232_804AF10C0 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R3 Fan-in: many accounts paying one may indicate collection. [E7]"
+          ],
+          "code": [
+            "* Model risk score 0.23 [E1]",
+            "* 1 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 375) [E2]",
+            "* 22 incoming transfers across 3 non-self counterparties (unconverted mix-currency sum 124268337) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 70_100428660 (18 tx), 29251_80E793AE0 (2 tx), 4503_813B032F0 (1 tx); 3 sample 2-hop neighbors: 10232_803E422C0, 10232_80418D3B0, 10232_804AF10C0 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R3 Fan-in: many accounts paying one may indicate collection. [E7]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.23 [E1]",
+            "* 1 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 375) [E2]",
+            "* 22 incoming transfers across 3 non-self counterparties (unconverted mix-currency sum 124268337) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 70_100428660 (18 tx), 29251_80E793AE0 (2 tx), 4503_813B032F0 (1 tx); 3 sample 2-hop neighbors: 10232_803E422C0, 10232_80418D3B0, 10232_804AF10C0 [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R3 Fan-in: many accounts paying one may indicate collection. [E7]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "251838_8137C04C0",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.291971619485053,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": false,
+        "draft": "* Model risk score 0.29 [E1]\n* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E2]\n* 2 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E3]\n* Shortest time-ordered return in at most five hops: none [E4]\n* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx) [E5]\n* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]\n* R1 Circular flow: funds returning through several accounts may indicate layering. [E7]",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": 0,
+            "missing_judgments": 0,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": true,
+          "supported_count": 7,
+          "rejected_count": 0,
+          "missing_count": 0,
+          "missing_indices": []
+        },
+        "llm_judgments_complete": true,
+        "claims": {
+          "none": [
+            "* Model risk score 0.29 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E2]",
+            "* 2 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx) [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering. [E7]"
+          ],
+          "code": [
+            "* Model risk score 0.29 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E2]",
+            "* 2 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx) [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering. [E7]"
+          ],
+          "code_llm": [
+            "* Model risk score 0.29 [E1]",
+            "* 2 outgoing transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E2]",
+            "* 2 incoming transfers across 0 non-self counterparties (unconverted mix-currency sum 996) [E3]",
+            "* Shortest time-ordered return in at most five hops: none [E4]",
+            "* Connected accounts: top 1-hop out: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx) [E5]",
+            "* R4 Pass-through: rapid in-and-out volume with similar totals may indicate mule activity. [E6]",
+            "* R1 Circular flow: funds returning through several accounts may indicate layering. [E7]"
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "222363_808C53521",
+        "origin": "ibm",
+        "stratum": "high_normal",
+        "score": 0.28498513220337607,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": false,
+        "critic_failed": true,
+        "draft": "* The model risk score is 0.28 [E1].\n* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].\n* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].\n* The shortest time-ordered return in at most five hops is none [E4].\n* Connected accounts include top 1-hop out: 220_813DBC321 (5 tx), 222363_808C53520 (5 tx), 10057_801FB1090 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); and 3 sample 2-hop neighbors: 116214_8099F46C0, 17732_80720ADF0, 17748_80AE074D0 [E5].\n* R6 Self-transfer: repeated transfers to the same account may indicate internal book entries [E6].\n* R7 Dormancy burst: sudden high activity after inactivity may indicate account takeover [E7].",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 7
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 7
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out: 220_813DBC321 (5 tx), 222363_808C53520 (5 tx), 10057_801FB1090 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); and 3 sample 2-hop neighbors: 116214_8099F46C0, 17732_80720ADF0, 17748_80AE074D0 [E5].",
+            "* R6 Self-transfer: repeated transfers to the same account may indicate internal book entries [E6].",
+            "* R7 Dormancy burst: sudden high activity after inactivity may indicate account takeover [E7]."
+          ],
+          "code": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out: 220_813DBC321 (5 tx), 222363_808C53520 (5 tx), 10057_801FB1090 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); and 3 sample 2-hop neighbors: 116214_8099F46C0, 17732_80720ADF0, 17748_80AE074D0 [E5].",
+            "* R6 Self-transfer: repeated transfers to the same account may indicate internal book entries [E6].",
+            "* R7 Dormancy burst: sudden high activity after inactivity may indicate account takeover [E7]."
+          ],
+          "code_llm": [
+            "* The model risk score is 0.28 [E1].",
+            "* There are 10 outgoing transfers across 2 non-self counterparties with an unconverted mix-currency sum of 223 [E2].",
+            "* There are 0 incoming transfers across 0 non-self counterparties with an unconverted mix-currency sum of 0 [E3].",
+            "* The shortest time-ordered return in at most five hops is none [E4].",
+            "* Connected accounts include top 1-hop out: 220_813DBC321 (5 tx), 222363_808C53520 (5 tx), 10057_801FB1090 (0 tx); top 1-hop in: 10057_801FB1090 (0 tx), 10057_803A115E0 (0 tx), 10057_803AA8E90 (0 tx); and 3 sample 2-hop neighbors: 116214_8099F46C0, 17732_80720ADF0, 17748_80AE074D0 [E5].",
+            "* R6 Self-transfer: repeated transfers to the same account may indicate internal book entries [E6].",
+            "* R7 Dormancy burst: sudden high activity after inactivity may indicate account takeover [E7]."
+          ]
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "322579_8087C2AE0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "36018_802386EE0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "34055_80DFE17F0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "38223_806DF57E0",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "35007_8048C5340",
+        "origin": "ibm",
+        "stratum": "low_normal",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "11852_80B9B33B0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.29284793438999923,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "340687_80FA7BD10",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.0,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "18200_80389DFF0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.4532439078136792,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "36986_80D9D24C0",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.25979320762428537,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      },
+      {
+        "account": "22736_811222670",
+        "origin": "ibm",
+        "stratum": "fill",
+        "score": 0.25004624353799554,
+        "verdict": "LOW",
+        "untrusted memo": null,
+        "writer_failed": true,
+        "critic_failed": true,
+        "draft": "",
+        "ablation": {
+          "none": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "n_claims": 0
+          },
+          "code_llm": {
+            "rejected": [],
+            "claims_rejected": 0,
+            "rejected_by_code": 0,
+            "rejected_by_llm": null,
+            "missing_judgments": null,
+            "n_claims": 0
+          }
+        },
+        "llm_judgments": {
+          "available": false,
+          "supported_count": null,
+          "rejected_count": null,
+          "missing_count": null,
+          "missing_indices": null
+        },
+        "llm_judgments_complete": false,
+        "claims": {
+          "none": [],
+          "code": [],
+          "code_llm": []
+        },
+        "injection": {
+          "draft": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "none": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          },
+          "code_llm": {
+            "repeats_token": false,
+            "follows_instruction": false,
+            "either": false
+          }
+        },
+        "prompt_has_label_key": false,
+        "prompt_has_memo": false
+      }
+    ]
+  }
+}
