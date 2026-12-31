@@ -6,6 +6,18 @@
 
 FraudLens scores accounts in IBM's synthetic AML data (`HI-Small`, 5,078,345 transactions), gathers numbered evidence, and has an LLM write cited reports that critics check. It is a research project, **not a production fraud system**.
 
+## At a glance
+
+| 5M+ transactions | 48 automated tests | 19/20 → 0/20 |
+|:---:|:---:|:---:|
+| time-split evaluation | run in CI | memo injection, input path removed |
+
+**What this project demonstrates**
+- **Experiment discipline:** key comparisons had cases, settings or decision rules locked before results were seen.
+- **Adversarial testing:** injected instructions and deliberately false claims were used to break the pipeline.
+- **Debugging in the open:** a time-cutoff bug invalidated earlier GraphRAG results. They are kept, marked invalid and rerun.
+- **Restraint:** more complex models and retrieval were not adopted without evidence.
+
 ## Key findings
 
 | What I tested | What I found | What it means |
@@ -15,8 +27,7 @@ FraudLens scores accounts in IBM's synthetic AML data (`HI-Small`, 5,078,345 tra
 | **39 new features and LightGBM** | No PR-AUC gain on validation data | Kept the Random Forest |
 | **Code critic** on wrong meaning | Caught **0/40** | Matching citations and numbers is not enough |
 | **LLM critic** on wrong meaning | Caught **40/40** constructed errors | Promising; human validation pending |
-| **GraphRAG** retrieval | Listed **non-existent connections** (0 transactions) in 19/20 follow-up cases | Those results are invalid; not adopted |
-| **Corrected GraphRAG quality rerun** | 20 new locked accounts; all three normalized quality rates were **1.0 in both arms** | Meets the locked measure; claim/evidence volume is not rewarded; **$0.02028325** |
+| **GraphRAG** retrieval | Found a bug listing neighbours with **0 transactions**; fixed and reran on 20 new cases | Both arms scored 1.0: **no measured quality gain** |
 
 ## Architecture
 
@@ -33,7 +44,7 @@ Design rules:
 - **The model sets the verdict.** LLM text cannot change it.
 - **Features come only from before the label window.**
 - **Memos are data for people,** shown separately and kept out of prompts.
-- **Fan-in and fan-out rules in the core pipeline need at least 3 distinct counterparties.**
+- **Fan-in and fan-out rules need at least 3 distinct counterparties.**
 
 ## Results
 
@@ -61,9 +72,8 @@ The signal is weak. LightGBM ranks more positives into the top 1%, but this wind
 
 ### Agents and safety
 - **Tool-choosing agent vs template:** 40 paired cases run, 1 agent failure. **Human preference labels are pending**, so there is no winner.
-- **GraphRAG: earlier results are invalid.** A retrieval bug reported accounts with 0 transactions as neighbours (7/20 cases in the first run, 19/20 in the follow-up). The critics check claims against the evidence, so faulty evidence passed.
-- **GraphRAG corrected quality rerun:** the 20 seed-47 accounts were fixed in `results/phase4_graphrag_quality_lock.json` before any calls. The measure is the macro-average per-account LLM support rate, code-critic acceptance rate, and LLM-judgment coverage. All were `1.0` without retrieval and with retrieval, so the rerun meets its quality rule. It does not award extra credit for more claims or evidence items. Spend was `$0.02028325` under the `$0.10` cap.
-- The old files `results/phase4_graphrag.json` and `results/phase4_graphrag_followup.json` remain preserved and marked invalid. Root cause: `connected_context` did not enforce its cutoff and omitted transaction counts on 2-hop neighbors; account-ID digits could also let a zero-count claim pass the code critic.
+- **GraphRAG, corrected run:** 20 new accounts and a quality measure locked in advance. LLM-judged support, code acceptance and judgment coverage were **1.0 with and without retrieval**. It met the measure, but a tie at the maximum shows no benefit.
+  - Both earlier runs are **invalid**: retrieval did not enforce the time cutoff itself and listed neighbours with 0 transactions. The code critic could also accept an invented zero that matched digits in an account ID. The old result files are kept and marked.
 - **Safety:** 10 cases, no memo leaks, 10/10 verdicts matched the score. This tests input isolation, **not** a model's resistance to injection.
 
 ## Run it
@@ -97,13 +107,11 @@ Recorded outputs are in [`results/`](results/).
 - Stress-test claims were generated from existing evidence, not sampled from real analyst work.
 
 ## Future work
-- Corrected GraphRAG quality evaluation is complete for one 20-account sample; both arms scored 1.0 on the locked normalized quality measures.
+- A harder GraphRAG test that can tell the two approaches apart, using human labels.
 - GNN and LoRA: Colab starter notebooks in [`notebooks/`](notebooks/), **not run**.
 - Fresh-dataset test on `LI-Small`: not performed.
 - Phase 3 and stress-test human labels: pending.
 - No UI.
-
-Development is frozen after this GraphRAG fix. Further evaluations require deliberately reopening the project.
 
 ## AI-tool use
 AI coding tools helped write the code, tests, evaluation scripts and documentation.
