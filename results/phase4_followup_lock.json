@@ -1,0 +1,156 @@
+{
+  "stage": 4,
+  "name": "graphrag_followup_lock",
+  "seed": 31,
+  "excluded_baseline_n": 100,
+  "excluded_original_graphrag_n": 20,
+  "sampling": {
+    "seed": 31,
+    "n": 20,
+    "high_cut": 0.2211686516386146,
+    "low_cut": 0.0,
+    "quota": {
+      "high_laundering": 5,
+      "low_laundering": 5,
+      "high_normal": 5,
+      "low_normal": 5
+    },
+    "shortfall": {
+      "high_laundering": 0,
+      "low_laundering": 5,
+      "high_normal": 0,
+      "low_normal": 0
+    },
+    "counts": {
+      "high_laundering": 5,
+      "low_laundering": 0,
+      "high_normal": 5,
+      "low_normal": 5,
+      "fill": 5
+    }
+  },
+  "cases": [
+    {
+      "account": "220504_808740F80",
+      "score": 0.6619280405061191,
+      "stratum": "high_laundering",
+      "origin": "ibm"
+    },
+    {
+      "account": "243614_80FE5DCA0",
+      "score": 0.2815745363888035,
+      "stratum": "high_laundering",
+      "origin": "ibm"
+    },
+    {
+      "account": "22736_803B6C100",
+      "score": 0.2579935925624232,
+      "stratum": "high_laundering",
+      "origin": "ibm"
+    },
+    {
+      "account": "10_80CCC1960",
+      "score": 0.2257870096532477,
+      "stratum": "high_laundering",
+      "origin": "ibm"
+    },
+    {
+      "account": "1420_801847600",
+      "score": 0.2488264881546261,
+      "stratum": "high_laundering",
+      "origin": "ibm"
+    },
+    {
+      "account": "6803_803723950",
+      "score": 0.22739222449593,
+      "stratum": "high_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "39775_80E9EDC10",
+      "score": 0.2505076059245659,
+      "stratum": "high_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "2947_802890EE0",
+      "score": 0.3917300594390414,
+      "stratum": "high_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "220504_8086DC7D0",
+      "score": 0.362430389197775,
+      "stratum": "high_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "36121_810F7A8E0",
+      "score": 0.3321095281258461,
+      "stratum": "high_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "32779_8018338A0",
+      "score": 0.0,
+      "stratum": "low_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "31937_800BCF3C0",
+      "score": 0.0,
+      "stratum": "low_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "34677_801B735A0",
+      "score": 0.0,
+      "stratum": "low_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "321727_808D885E0",
+      "score": 0.0,
+      "stratum": "low_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "3536_8004BF580",
+      "score": 0.0,
+      "stratum": "low_normal",
+      "origin": "ibm"
+    },
+    {
+      "account": "23842_8029743A0",
+      "score": 0.0217801125243271,
+      "stratum": "fill",
+      "origin": "ibm"
+    },
+    {
+      "account": "214615_80D634110",
+      "score": 0.2126662917112534,
+      "stratum": "fill",
+      "origin": "ibm"
+    },
+    {
+      "account": "44866_811445010",
+      "score": 0.1131157830067958,
+      "stratum": "fill",
+      "origin": "ibm"
+    },
+    {
+      "account": "12561_80102C2E0",
+      "score": 0.13929933204911,
+      "stratum": "fill",
+      "origin": "ibm"
+    },
+    {
+      "account": "28627_80D1F4880",
+      "score": 0.0992868673020349,
+      "stratum": "fill",
+      "origin": "ibm"
+    }
+  ],
+  "success_measure": ">= 10% more grounded claims/case without higher code rejection or >5% LLM-judged unsupported rate",
+  "max_additional_spend_usd": 0.45
+}
