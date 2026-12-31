@@ -28,7 +28,7 @@ The data and result artifacts referenced here are local and ignored by Git. The 
 | Phase 3 investigator comparison | Done; 40 paired cases, 1/40 agent failures, human preference labels pending. Partial blinding: only `agent_v2` has the unverified Assessment section. |
 | Critic stress test | Done. 200 constructed claims: code critic caught all wrong numbers/IDs and irrelevant rules, but none of the 40 semantic errors. LLM-judged arm caught all tested false claims and rejected none of the 100 true claims. |
 | GraphRAG original | **Negative.** Across 20 cases, baseline had 4.15 kept claims/case and 0 failures; GraphRAG had 3.50 claims/case and 11/20 writer/critic failures. |
-| GraphRAG locked follow-up | On 20 new pre-locked accounts: 4.30 claims/case without retrieval vs 7.00 with it; LLM judged 81/81 and 140/140 supported, with 0 rejections (one baseline critic parse failure left a case unjudged). Meets the locked claim-yield criterion on this sample. Cost: `$0.020404`. |
+| GraphRAG locked follow-up | On 20 new pre-locked accounts: 4.30 claims/case without retrieval vs 7.00 with it; LLM judged 81/81 and 140/140 supported, with 0 rejections (one baseline critic parse failure left a case unjudged). Meets the locked claim-yield criterion on this sample. Total measured cost: `$0.023102`. |
 | GNN | **Not run.** A GraphSAGE spec is recorded; no model result exists. |
 | LoRA | **Not run.** A training/evaluation spec is recorded; no model result exists. |
 | Safety | Done. 10 cases: no observed memo leaks or injection triggers and 10/10 score-verdict matches. The memo is removed from LLM input, so this tests input isolation, not model robustness. |

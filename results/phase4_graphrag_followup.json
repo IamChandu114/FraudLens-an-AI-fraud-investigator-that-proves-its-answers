@@ -2,7 +2,7 @@
   "stage": 4,
   "name": "graphrag_followup",
   "lock": "phase4_followup_lock.json",
-  "cost_usd": 0.020404,
+  "cost_usd": 0.023102,
   "usage": {
     "api_attempt_errors": 8,
     "failures": [
@@ -60,7 +60,11 @@
       "parse_errors": 1,
       "code_errors": 0,
       "model_code_rejections": 0,
-      "llm_judged_rejections": 0
+      "llm_judged_rejections": 0,
+      "llm_judged_supported": 81,
+      "llm_judged_rejected": 0,
+      "llm_judged_missing": 0,
+      "llm_judgment_unavailable_cases": 1
     },
     "with_graphrag": {
       "n_cases": 20,
@@ -71,7 +75,11 @@
       "parse_errors": 0,
       "code_errors": 0,
       "model_code_rejections": 0,
-      "llm_judged_rejections": 0
+      "llm_judged_rejections": 0,
+      "llm_judged_supported": 140,
+      "llm_judged_rejected": 0,
+      "llm_judged_missing": 0,
+      "llm_judgment_unavailable_cases": 0
     }
   },
   "cases": {
@@ -4003,5 +4011,13 @@
         }
       }
     ]
+  },
+  "cost_accounting": {
+    "total_unique_successful_eval_responses_usd": 0.023102,
+    "resumed_invocation_reported_cost_usd": 0.020404,
+    "interrupted_initial_attempt_inferred_usd": 0.002698,
+    "unique_responses": 80,
+    "unmatched_prompts": 0,
+    "method": "Summed token-based pricing once per unique cached writer/critic response across the locked follow-up; HTTP 429 retries were not billed."
   }
 }
