@@ -1,95 +1,109 @@
 # FraudLens
 
-FraudLens ranks accounts for anti money laundering review from IBM's HI-Small transaction data. It combines a time-aware account classifier with an evidence-producing investigator. Reports show cited evidence and a separate model-score verdict; the language model does not set the verdict.
+**Evidence-checked account-risk review for anti-money-laundering research, built to show what works and what doesn't.**
+
+[![tests](https://github.com/IamChandu114/FraudLens-an-AI-fraud-investigator-that-proves-its-answers/actions/workflows/tests.yml/badge.svg)](https://github.com/IamChandu114/FraudLens-an-AI-fraud-investigator-that-proves-its-answers/actions/workflows/tests.yml)
+
+FraudLens scores accounts in IBM's synthetic AML data (`HI-Small`, 5,078,345 transactions), gathers numbered evidence, and has an LLM write cited reports that critics check. It is a research project, **not a production fraud system**.
+
+## Key findings
+
+| What I tested | What I found | What it means |
+|---|---|---|
+| **Prompt injection** through transaction memos | Got into **19/20** reports, past both critics | Fixed by design: memos are withheld from the LLM (**0/20**) |
+| **Graph features** for detection | PR-AUC 0.0126 with them, **0.0135** without | Kept the simpler model |
+| **39 new features and LightGBM** | No PR-AUC gain on validation data | Kept the Random Forest |
+| **Code critic** on wrong meaning | Caught **0/40** | Matching citations and numbers is not enough |
+| **LLM critic** on wrong meaning | Caught **40/40** constructed errors | Promising; human validation pending |
+| **GraphRAG** retrieval | Listed **non-existent connections** (0 transactions) in 19/20 follow-up cases | Those results are invalid; not adopted |
+| **Corrected GraphRAG quality rerun** | 20 new locked accounts; all three normalized quality rates were **1.0 in both arms** | Meets the locked measure; claim/evidence volume is not rewarded; **$0.02028325** |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  CSV["Past transactions"] --> Split["Temporal split"]
-  Split --> Model["Random Forest account score"]
-  CSV --> Tools["Counts, counterparties, cycle check, rules"]
-  Model --> Report["Score-based verdict + report"]
-  Tools --> Writer["LLM drafts cited claims"]
-  Writer --> Critic["Code critic + LLM meaning critic"]
-  Critic --> Report
-  Memo["Untrusted memo"] --> Separate["Shown separately; excluded from LLM input"]
-  Separate --> Report
+  T[(Past transactions)] --> S[Temporal split] --> M[Random Forest score]
+  T --> E[SQL counts, cycles, rules<br/>numbered evidence]
+  E --> W[LLM writer] --> C1[Code critic] --> C2[LLM critic] --> R[Report]
+  M --> V[Verdict] --> R
+  X[Untrusted memo] -. never sent to LLM .-> R
 ```
 
-The data and result artifacts referenced here are local and ignored by Git. The main classification results use `HI-Small_Trans.csv`; Phase 2's fresh `LI-Small_Trans.csv` evaluation was not performed because that file is absent.
+Design rules:
+- **The model sets the verdict.** LLM text cannot change it.
+- **Features come only from before the label window.**
+- **Memos are data for people,** shown separately and kept out of prompts.
+- **Fan-in and fan-out rules in the core pipeline need at least 3 distinct counterparties.**
 
 ## Results
 
-| Stage | Status and result |
+### Classification
+Final window: 513,292 accounts, 2,786 positives, **base rate 0.0054**.
+
+| Model (Phase 2 training split) | PR-AUC | Recall in top 1% |
+|---|---:|---:|
+| Random Forest, 4 features (kept) | **0.0133** | 0.032 |
+| Random Forest, 39 features | 0.0123 | 0.026 |
+| LightGBM, 4 features | 0.0112 | 0.044 |
+| LightGBM, 39 features | 0.0119 | **0.048** |
+
+The signal is weak. LightGBM ranks more positives into the top 1%, but this window had been evaluated before, so that is a lead to test, not a result. (The first baseline scored 0.0135 using a different training window.)
+
+### Report quality
+
+| Check | Result |
 |---|---|
-| Baseline classification | Done. On the HI-Small test window, no-graph PR-AUC `0.013530`; graph SCC `0.012609`; temporal graph `0.012551` (base rate `0.5428%`). |
-| Phase 2 features and LightGBM | Done. Validation PR-AUC: RF no-graph `0.015419`, best Phase 2 `0.007281`; locked decision: keep RF no-graph. LI-Small: **not performed**. |
-| Phase 3 investigator comparison | Done; 40 paired cases, 1/40 agent failures, human preference labels pending. Partial blinding: only `agent_v2` has the unverified Assessment section. |
-| Critic stress test | Done. 200 constructed claims: code critic caught all wrong numbers/IDs and irrelevant rules, but none of the 40 semantic errors. LLM-judged arm caught all tested false claims and rejected none of the 100 true claims. |
-| GraphRAG original + prior follow-up | **Invalidated** due to the cutoff/neighbor-validation bug. The original artifacts remain in `results/` with invalidation metadata. |
-| GraphRAG corrected quality run | 20 new locked accounts. Macro LLM support, code-critic acceptance, and judgment coverage were all `1.0` for both arms; **meets** the prelocked quality measure. Counts (85 vs 140 claims) do not affect the measure. Cost: `$0.02028325`. |
-| GNN | **Not run.** A GraphSAGE spec is recorded; no model result exists. |
-| LoRA | **Not run.** A training/evaluation spec is recorded; no model result exists. |
-| Safety | Done. 10 cases: no observed memo leaks or injection triggers and 10/10 score-verdict matches. The memo is removed from LLM input, so this tests input isolation, not model robustness. |
+| Human labels, 100 baseline claims, one annotator | 96 supported, 76 relevant |
+| Critics on the 4 claims labeled unsupported | Caught 0 |
+| Fan rules cited with fewer than 3 transfers | 67/118 before the fix, 0/29 after |
+| Critic stress test, false rejections on 100 true claims | Code 0, LLM 0 |
+| Critic stress test, wrong number or ID, irrelevant rule | Code caught all |
 
-Sources: `results/metrics.json`, `phase2_lock.json`, `phase2_metrics.json`, `phase3_lock.json`, `phase3_eval.json`, `critic_stress.json`, invalidated `phase4_graphrag.json` and `phase4_graphrag_followup.json`, `phase4_graphrag_quality_lock.json`, `phase4_graphrag_quality.json`, and `phase5_gnn.json` through `phase7_safety.json`.
+### Agents and safety
+- **Tool-choosing agent vs template:** 40 paired cases run, 1 agent failure. **Human preference labels are pending**, so there is no winner.
+- **GraphRAG: earlier results are invalid.** A retrieval bug reported accounts with 0 transactions as neighbours (7/20 cases in the first run, 19/20 in the follow-up). The critics check claims against the evidence, so faulty evidence passed.
+- **GraphRAG corrected quality rerun:** the 20 seed-47 accounts were fixed in `results/phase4_graphrag_quality_lock.json` before any calls. The measure is the macro-average per-account LLM support rate, code-critic acceptance rate, and LLM-judgment coverage. All were `1.0` without retrieval and with retrieval, so the rerun meets its quality rule. It does not award extra credit for more claims or evidence items. Spend was `$0.02028325` under the `$0.10` cap.
+- The old files `results/phase4_graphrag.json` and `results/phase4_graphrag_followup.json` remain preserved and marked invalid. Root cause: `connected_context` did not enforce its cutoff and omitted transaction counts on 2-hop neighbors; account-ID digits could also let a zero-count claim pass the code critic.
+- **Safety:** 10 cases, no memo leaks, 10/10 verdicts matched the score. This tests input isolation, **not** a model's resistance to injection.
 
-## Failures and audit notes
-
-- `connected_context` previously trusted callers to prefilter timestamps, so a future-only edge could add a neighbor with no transactions in the cutoff window. It also omitted counts for 2-hop neighbors. The code critic could accept an invented zero because digits inside account IDs were treated as evidence numbers. The old GraphRAG artifacts are therefore invalidated, not deleted.
-- The corrected rerun used per-account support, code-acceptance, and judgment-coverage rates. All three were `1.0` in both arms. This quality measure does not reward a larger number of evidence items or claims; it does not establish that GraphRAG improves quality beyond this sample.
-- The code critic validates evidence IDs and canonical numbers, not claim meaning. In the stress set it caught 0/40 semantic errors. The reported LLM critic rates are model judgments, not human-validated accuracy.
-- Critic stress cases are programmatically constructed from existing evidence. This is a focused test, not a representative production sample.
-- The safety result follows from excluding memo text from model inputs. It does not establish that a model can resist instructions it receives.
-- Safety verdict fidelity is checked against the same deterministic score-to-verdict rule used by the app; it is not an independent verdict-quality measure.
-- Phase 3's blind preference sheet still needs human labels. Critic stress labels also remain blank. Do not infer either human result from automated scores.
-- GNN and LoRA are **not run**; their local tests check specs and skip behavior, not model quality. Colab notebooks are provided as evaluation starters, not results.
-- The Colab files are [GraphSAGE](notebooks/fraudlens_gnn_colab.ipynb) and [LoRA](notebooks/fraudlens_lora_colab.ipynb); both need a suitable free GPU runtime and user-supplied access to the dataset/model.
-
-## Limitations
-
-- HI-Small results use one temporal split and can vary with library versions and machine settings. Account-level future-window labels are not directly comparable to transaction-level benchmark metrics.
-- Amount sums combine currencies without conversion. The score threshold is not a calibrated probability.
-- Static graph features do not encode event order; the cycle check is bounded to five time-ordered hops.
-- Human claim labels elsewhere in `results/` came from one annotator on baseline outputs; inter-annotator agreement and post-fix human labels are unavailable.
-- Gemini calls can be rate limited or time out. Cached evaluations and recorded costs are in the result JSON files.
-
-## How to run
-
-Python dependencies:
+## Run it
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q
+python -m pytest -q                        # no dataset or API key needed
+python run.py                              # synthetic smoke test
+python run.py ../data/HI-Small_Trans.csv   # real baseline
 ```
 
-Typical local commands (the evaluation scripts can call Gemini and incur cost):
+Get `HI-Small_Trans.csv` from the IBM AML dataset on Kaggle and place it in `../data/`. Live LLM runs need `GEMINI_API_KEY` and `GEMINI_MODEL` and may cost money:
 
 ```bash
-python run.py                         # synthetic smoke test
-python run.py HI-Small_Trans.csv      # baseline data run
-python run_phase2.py                  # Phase 2 ablation, lock, and evaluation
-python run_phase3.py                  # Phase 3 paired evaluation
-python run_critic_stress.py           # critic stress evaluation
-python run_graphrag.py                # GraphRAG comparison
-python run_safety.py                  # safety evaluation
-python run_gnn.py                     # records not-run unless required hardware exists
-python run_lora.py                    # records not-run unless required hardware exists
-python score_labels.py results/claim_labels.csv
+python run_phase2.py             # features and LightGBM
+python run_phase3.py --pilot     # agent pilot
+python run_critic_stress.py
+python run_graphrag.py
+python run_safety.py
 ```
 
-The dataset is expected at `../data/HI-Small_Trans.csv` relative to this repository. Set `GEMINI_API_KEY` in the environment for live language-model runs; never place the key in source or result files. The result files are the record of prior runs; do not rerun paid evaluations just to reproduce this README.
+Recorded outputs are in [`results/`](results/).
 
-## Out of scope and freeze
+## Limitations
+- Synthetic data, one main temporal split, and unconverted mixed currencies.
+- Scores are not calibrated probabilities.
+- Cycle search stops at five hops.
+- Human labels come from one person and cover baseline outputs only.
+- Phase 3 blinding is partial: only the agent adds an "Assessment" section.
+- Critics verify claims against retrieved evidence, not against the raw data.
+- Stress-test claims were generated from existing evidence, not sampled from real analyst work.
 
-- No UI, production deployment, or operational AML decisions.
-- No local GNN or LoRA training result; the Colab notebooks are optional paths for a later GPU environment.
-- No LI-Small result until that dataset is supplied.
-- No human-label result until the owner completes the Phase 3 and stress-test sheets.
+## Future work
+- Corrected GraphRAG quality evaluation is complete for one 20-account sample; both arms scored 1.0 on the locked normalized quality measures.
+- GNN and LoRA: Colab starter notebooks in [`notebooks/`](notebooks/), **not run**.
+- Fresh-dataset test on `LI-Small`: not performed.
+- Phase 3 and stress-test human labels: pending.
+- No UI.
 
-Development is frozen after this final pass. Further changes or evaluations require reopening the project deliberately.
+Development is frozen after this GraphRAG fix. Further evaluations require deliberately reopening the project.
 
 ## AI-tool use
-
-AI coding tools assisted with implementation, tests, evaluation scripts, and documentation. Dataset interpretation, result claims, and limitations should be reviewed by a human before use in an operational AML workflow.
+AI coding tools helped write the code, tests, evaluation scripts and documentation.
