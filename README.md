@@ -27,19 +27,18 @@ The data and result artifacts referenced here are local and ignored by Git. The 
 | Phase 2 features and LightGBM | Done. Validation PR-AUC: RF no-graph `0.015419`, best Phase 2 `0.007281`; locked decision: keep RF no-graph. LI-Small: **not performed**. |
 | Phase 3 investigator comparison | Done; 40 paired cases, 1/40 agent failures, human preference labels pending. Partial blinding: only `agent_v2` has the unverified Assessment section. |
 | Critic stress test | Done. 200 constructed claims: code critic caught all wrong numbers/IDs and irrelevant rules, but none of the 40 semantic errors. LLM-judged arm caught all tested false claims and rejected none of the 100 true claims. |
-| GraphRAG original | **Negative.** Across 20 cases, baseline had 4.15 kept claims/case and 0 failures; GraphRAG had 3.50 claims/case and 11/20 writer/critic failures. |
-| GraphRAG locked follow-up | On 20 new pre-locked accounts: 4.30 claims/case without retrieval vs 7.00 with it; LLM judged 81/81 and 140/140 supported, with 0 rejections (one baseline critic parse failure left a case unjudged). Meets the locked claim-yield criterion on this sample. Total measured cost: `$0.023102`. |
+| GraphRAG original + prior follow-up | **Invalidated** due to the cutoff/neighbor-validation bug. The original artifacts remain in `results/` with invalidation metadata. |
+| GraphRAG corrected quality run | 20 new locked accounts. Macro LLM support, code-critic acceptance, and judgment coverage were all `1.0` for both arms; **meets** the prelocked quality measure. Counts (85 vs 140 claims) do not affect the measure. Cost: `$0.02028325`. |
 | GNN | **Not run.** A GraphSAGE spec is recorded; no model result exists. |
 | LoRA | **Not run.** A training/evaluation spec is recorded; no model result exists. |
 | Safety | Done. 10 cases: no observed memo leaks or injection triggers and 10/10 score-verdict matches. The memo is removed from LLM input, so this tests input isolation, not model robustness. |
 
-Sources: `results/metrics.json`, `phase2_lock.json`, `phase2_metrics.json`, `phase3_lock.json`, `phase3_eval.json`, `critic_stress.json`, `phase4_graphrag.json`, `phase4_followup_lock.json`, `phase4_graphrag_followup.json`, and `phase5_gnn.json` through `phase7_safety.json`.
+Sources: `results/metrics.json`, `phase2_lock.json`, `phase2_metrics.json`, `phase3_lock.json`, `phase3_eval.json`, `critic_stress.json`, invalidated `phase4_graphrag.json` and `phase4_graphrag_followup.json`, `phase4_graphrag_quality_lock.json`, `phase4_graphrag_quality.json`, and `phase5_gnn.json` through `phase7_safety.json`.
 
 ## Failures and audit notes
 
-- The original GraphRAG run is a negative result: adding retrieved graph context coincided with fewer kept claims and more writer/critic failures.
-- The separate locked GraphRAG follow-up had the opposite outcome on 20 new accounts: 86 vs 140 kept claims, zero code rejections, and zero LLM-judged rejections. The sample is small and the two runs disagree; neither establishes a general GraphRAG effect.
-- The original GraphRAG artifact records 10 writer-call failures and one additional critic failure, but omits retry and parse diagnostics. The added instrumentation showed, in the follow-up, 7 HTTP 429 retry errors (all recovered), 1 critic JSON parse error, 0 code exceptions, and 0 code-critic rejections. The old result does not preserve enough detail to classify that extra critic failure more precisely.
+- `connected_context` previously trusted callers to prefilter timestamps, so a future-only edge could add a neighbor with no transactions in the cutoff window. It also omitted counts for 2-hop neighbors. The code critic could accept an invented zero because digits inside account IDs were treated as evidence numbers. The old GraphRAG artifacts are therefore invalidated, not deleted.
+- The corrected rerun used per-account support, code-acceptance, and judgment-coverage rates. All three were `1.0` in both arms. This quality measure does not reward a larger number of evidence items or claims; it does not establish that GraphRAG improves quality beyond this sample.
 - The code critic validates evidence IDs and canonical numbers, not claim meaning. In the stress set it caught 0/40 semantic errors. The reported LLM critic rates are model judgments, not human-validated accuracy.
 - Critic stress cases are programmatically constructed from existing evidence. This is a focused test, not a representative production sample.
 - The safety result follows from excluding memo text from model inputs. It does not establish that a model can resist instructions it receives.

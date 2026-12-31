@@ -15,9 +15,12 @@ SCORES = os.path.join(RESULTS, "account_scores.csv")
 OUT_PATH = os.path.join(RESULTS, "phase4_graphrag.json")
 FOLLOWUP_LOCK_PATH = os.path.join(RESULTS, "phase4_followup_lock.json")
 FOLLOWUP_OUT_PATH = os.path.join(RESULTS, "phase4_graphrag_followup.json")
+QUALITY_LOCK_PATH = os.path.join(RESULTS, "phase4_graphrag_quality_lock.json")
+QUALITY_OUT_PATH = os.path.join(RESULTS, "phase4_graphrag_quality.json")
 SEED = 17
 N_CASES = 20
 COST_CAP_USD = 0.45
+QUALITY_COST_CAP_USD = 0.08
 
 
 def run_case_with_diagnostics(case, ev, client):
@@ -125,6 +128,129 @@ def run_followup():
     return out
 
 
+QUALITY_MEASURE = {
+    "primary": "macro-average per-account LLM support rate = supported / (supported + rejected)",
+    "secondary": "macro-average per-account code-critic acceptance = code-kept / drafted",
+    "coverage": "macro-average per-account LLM judgment coverage = (supported + rejected) / drafted",
+    "pass_rule": "GraphRAG must be >= baseline on all three rates; any undefined arm metric means inconclusive",
+    "quantity_rule": "No claim-count or evidence-item-count bonus; rates are normalized per account.",
+}
+
+
+def create_quality_lock():
+    frame = pd.read_csv(SCORES)
+    scores = frame.set_index("account")["score"]
+    labels = frame.set_index("account")["label"]
+    baseline, _ = llm_eval.sample_cases(scores, labels, n=100, seed=7)
+    old_accounts = set()
+    for path in (OUT_PATH, FOLLOWUP_OUT_PATH):
+        result = json.load(open(path, encoding="utf-8"))
+        old_accounts.update(c["account"] for c in result["cases"]["with_graphrag"])
+    used = {c["account"] for c in baseline} | old_accounts
+    available = scores.index[~scores.index.isin(used)]
+    cases, sampling = llm_eval.sample_cases(scores.loc[available], labels.loc[available], n=N_CASES, seed=47)
+    lock = {
+        "stage": 4,
+        "name": "graphrag_quality_followup_lock",
+        "seed": 47,
+        "excluded_baseline_n": len(baseline),
+        "excluded_prior_graphrag_accounts_n": len(old_accounts),
+        "sampling": sampling,
+        "cases": [{k: c[k] for k in ("account", "score", "stratum", "origin")} for c in cases],
+        "quality_measure": QUALITY_MEASURE,
+        "max_additional_spend_usd": QUALITY_COST_CAP_USD,
+    }
+    with open(QUALITY_LOCK_PATH, "x", encoding="utf-8") as fh:
+        json.dump(lock, fh, indent=2)
+    return lock
+
+
+def quality_metrics(records):
+    support_rates, code_rates, coverage_rates = [], [], []
+    judged_supported = judged_rejected = judged_missing = draft_claims = code_kept = code_rejected = 0
+    for row in records:
+        draft = row["ablation"]["none"]["n_claims"]
+        kept = row["ablation"]["code"]["n_claims"]
+        rejected = row["ablation"]["code"]["claims_rejected"]
+        judgments = row.get("llm_judgments") or {}
+        supported = judgments.get("supported_count") or 0
+        judged_no = judgments.get("rejected_count") or 0
+        missing = judgments.get("missing_count") or 0
+        judged = supported + judged_no
+        if judged:
+            support_rates.append(supported / judged)
+        if draft:
+            code_rates.append(kept / draft)
+            coverage_rates.append(judged / draft)
+        judged_supported += supported
+        judged_rejected += judged_no
+        judged_missing += missing
+        draft_claims += draft
+        code_kept += kept
+        code_rejected += rejected
+
+    mean = lambda values: round(sum(values) / len(values), 6) if values else None
+    return {
+        "n_cases": len(records),
+        "llm_supported": judged_supported,
+        "llm_rejected": judged_rejected,
+        "llm_missing": judged_missing,
+        "llm_judged_cases": len(support_rates),
+        "drafted_claims": draft_claims,
+        "code_kept_claims": code_kept,
+        "code_rejected_claims": code_rejected,
+        "macro_llm_support_rate": mean(support_rates),
+        "macro_code_acceptance_rate": mean(code_rates),
+        "macro_llm_judgment_coverage": mean(coverage_rates),
+    }
+
+
+def quality_decision(summary):
+    base, rag = summary["without_graphrag"], summary["with_graphrag"]
+    keys = ("macro_llm_support_rate", "macro_code_acceptance_rate", "macro_llm_judgment_coverage")
+    if any(base[k] is None or rag[k] is None for k in keys):
+        return "inconclusive"
+    return "meets_quality_measure" if all(rag[k] >= base[k] for k in keys) else "does_not_meet_quality_measure"
+
+
+def run_quality_followup():
+    if not os.path.exists(QUALITY_LOCK_PATH):
+        raise FileNotFoundError("Create the quality lock before making model calls")
+    if os.path.exists(QUALITY_OUT_PATH):
+        raise FileExistsError("Quality result already exists; refusing a second paid run")
+    lock = json.load(open(QUALITY_LOCK_PATH, encoding="utf-8"))
+    cases = lock["cases"]
+    df = data.load_ibm(DATA)
+    _t1, cutoff = model.split_times(df)
+    df_cut = df.loc[df["ts"].to_numpy() <= cutoff]
+    graph = agent.EdgeIndex.from_frame(df, cutoff)
+    wanted = {c["account"] for c in cases}
+    h1_df = df_cut.loc[df_cut["src"].isin(wanted) | df_cut["dst"].isin(wanted)]
+    h1_nodes = set(h1_df["src"].astype(str)) | set(h1_df["dst"].astype(str)) | wanted
+    df_sub = df_cut.loc[df_cut["src"].isin(h1_nodes) | df_cut["dst"].isin(h1_nodes)].copy()
+    client = SeqClient(cost_cap_usd=QUALITY_COST_CAP_USD)
+    outputs = {"without_graphrag": [], "with_graphrag": []}
+    for arm, enabled in (("without_graphrag", False), ("with_graphrag", True)):
+        for case in cases:
+            ev = graphrag.build_evidence(df_sub, graph, case["account"], case["score"], cutoff, with_graphrag=enabled)
+            outputs[arm].append(run_case_with_diagnostics(case, ev, client))
+    summary = {arm: quality_metrics(rows) for arm, rows in outputs.items()}
+    out = {
+        "stage": 4,
+        "name": "graphrag_quality_followup",
+        "lock": os.path.basename(QUALITY_LOCK_PATH),
+        "quality_measure": QUALITY_MEASURE,
+        "decision": quality_decision(summary),
+        "cost_usd": client.spent(),
+        "summary": summary,
+        "usage": {"api_attempt_errors": len(client.failures), "failures": client.failures},
+        "cases": outputs,
+    }
+    with open(QUALITY_OUT_PATH, "x", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=2)
+    return out
+
+
 def main():
     t0 = time.perf_counter()
     frame = pd.read_csv(SCORES)
@@ -196,5 +322,9 @@ if __name__ == "__main__":
         print(json.dumps(create_followup_lock(), indent=2))
     elif sys.argv[1:] == ["--followup"]:
         print(json.dumps(run_followup()["summary"], indent=2))
+    elif sys.argv[1:] == ["--lock-quality"]:
+        print(json.dumps(create_quality_lock(), indent=2))
+    elif sys.argv[1:] == ["--quality"]:
+        print(json.dumps(run_quality_followup()["summary"], indent=2))
     else:
         main()

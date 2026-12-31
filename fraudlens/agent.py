@@ -192,6 +192,14 @@ def nums(s):
     return out
 
 
+ACCOUNT_ID_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9]+_[A-Za-z0-9]+(?![A-Za-z0-9])")
+
+
+def without_account_ids(text):
+    """Remove account identifiers before numeric validation; their digits are labels, not counts."""
+    return ACCOUNT_ID_RE.sub(" ", str(text or ""))
+
+
 def has_factual_content(body):
     """Reject empty or placeholder-only claim bodies (e.g., '- fact [E2]')."""
     cleaned = re.sub(r"^[\s\-*•.:;]+|[\s\-*•.:;]+$", "", body or "")
@@ -207,21 +215,28 @@ def critic(draft, ev, account=None):
     """Keep a line only when it cites exactly one real evidence id, uses only that id's numbers,
     and has non-placeholder factual content.
 
-    If ``account`` is provided, exact occurrences of that account ID are stripped
-    before checking numbers so account IDs containing digits are not treated as
-    invented numeric claims. One id per line stops a claim from borrowing a number
-    from a second fact. This still does not check the meaning of the wording.
+    Account IDs in the claim and cited evidence are stripped before checking
+    numbers, so digits inside IDs cannot validate transaction counts. One ID per
+    line stops a claim from borrowing a number from a second fact. This still
+    does not check the meaning of the wording.
     """
     keep, drop = [], []
     visible = {k: v for k, v in ev.items() if not str(k).startswith("_")}
-    acc_str = str(account) if account is not None else ""
     for line in filter(str.strip, draft.splitlines()):
         ids = re.findall(r"\[(E\d+)\]", line)
         body = re.sub(r"\[E\d+\]", "", line)
-        body_for_nums = body.replace(acc_str, "") if acc_str else body
+        cited_evidence = str(visible.get(ids[0], "")) if len(ids) == 1 else ""
+        known_ids = set(ACCOUNT_ID_RE.findall(cited_evidence))
+        if account is not None:
+            known_ids.add(str(account))
+        body_for_nums = body
+        for known_id in known_ids:
+            boundary_id = r"(?<![A-Za-z0-9])" + re.escape(known_id) + r"(?![A-Za-z0-9])"
+            body_for_nums = re.sub(boundary_id, " ", body_for_nums)
+        evidence_for_nums = without_account_ids(cited_evidence)
         ok = (len(ids) == 1 and ids[0] in visible
               and has_factual_content(body)
-              and nums(body_for_nums) <= nums(str(visible[ids[0]])))
+              and nums(body_for_nums) <= nums(evidence_for_nums))
         (keep if ok else drop).append(line)
     return keep, drop
 

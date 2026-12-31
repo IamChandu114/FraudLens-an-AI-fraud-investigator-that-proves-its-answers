@@ -4019,5 +4019,11 @@
     "unique_responses": 80,
     "unmatched_prompts": 0,
     "method": "Summed token-based pricing once per unique cached writer/critic response across the locked follow-up; HTTP 429 retries were not billed."
+  },
+  "validity": {
+    "status": "invalid",
+    "invalidated_by": "connected_context cutoff and neighbor-validation bug",
+    "reason": "The previous connected_context implementation did not enforce ts <= cutoff internally and omitted transaction counts for 2-hop neighbors. Future-only neighbors could enter evidence; account-ID digits could also make an unsupported zero-transaction claim pass numeric checking.",
+    "superseded_by": "results/phase4_graphrag_quality.json"
   }
 }

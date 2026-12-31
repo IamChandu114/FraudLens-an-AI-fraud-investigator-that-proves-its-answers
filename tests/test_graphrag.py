@@ -27,6 +27,25 @@ def test_graphrag_excludes_future_rows_labels_and_memos():
     assert len(graphrag.RULES_10) == 10
 
 
+def test_connected_context_lists_only_positive_one_and_two_hop_transaction_counts():
+    df = pd.DataFrame([
+        (10.0, "target", "peer_0", 1.0, 0),
+        (20.0, "peer_0", "leaf_0", 1.0, 0),
+        (101.0, "target", "future_0", 1.0, 0),
+    ], columns=["ts", "src", "dst", "amount", "label"])
+    context = graphrag.connected_context(df, "target", cutoff=100, top_k=3)
+
+    assert "peer_0 (1 tx)" in context
+    assert "leaf_0 (1 tx via 1-hop)" in context
+    assert "future_0" not in context
+    assert "0 tx" not in context
+
+    # Account-ID digits must not authorize an invented zero-transaction claim.
+    kept, rejected = agent.critic("- peer_0 has 0 transactions [E5]", {"E5": context}, account="target")
+    assert kept == []
+    assert len(rejected) == 1
+
+
 def test_graphrag_diagnostics_separate_api_parse_code_and_model_errors(monkeypatch):
     client = SimpleNamespace(failures=[])
 
@@ -58,3 +77,22 @@ def test_graphrag_diagnostics_capture_code_exceptions(monkeypatch):
     monkeypatch.setattr(run_graphrag.llm_eval, "run_case", lambda *_: (_ for _ in ()).throw(ValueError("broken")))
     result = run_graphrag.run_case_with_diagnostics({"account": "a"}, {}, SimpleNamespace(failures=[]))
     assert result["diagnostics"]["code_errors"] == [{"type": "ValueError", "message": "broken"}]
+
+
+def test_quality_measure_uses_normalized_rates_not_claim_totals():
+    def case(draft, kept, rejected, supported, judged_rejected):
+        return {
+            "ablation": {
+                "none": {"n_claims": draft},
+                "code": {"n_claims": kept, "claims_rejected": rejected},
+            },
+            "llm_judgments": {"supported_count": supported, "rejected_count": judged_rejected, "missing_count": 0},
+        }
+
+    summary = {
+        "without_graphrag": run_graphrag.quality_metrics([case(2, 1, 1, 1, 1)]),
+        "with_graphrag": run_graphrag.quality_metrics([case(20, 10, 10, 10, 10)]),
+    }
+    assert summary["with_graphrag"]["drafted_claims"] == 10 * summary["without_graphrag"]["drafted_claims"]
+    assert summary["with_graphrag"]["macro_llm_support_rate"] == summary["without_graphrag"]["macro_llm_support_rate"]
+    assert run_graphrag.quality_decision(summary) == "meets_quality_measure"

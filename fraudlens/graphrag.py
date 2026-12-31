@@ -10,6 +10,7 @@ Success measure (defined before seeing results):
     increasing code-critic rejections or LLM-judged unsupported rate (> 5%).
 """
 import json
+import pandas as pd
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -36,33 +37,39 @@ def retrieve_rules_k(query, k=2):
 
 
 def connected_context(df_cut, account, cutoff, top_k=3):
-    """Retrieve strictly past-only (ts <= cutoff) 1-hop and 2-hop connected-account evidence."""
+    """Retrieve positive-count 1-hop and 2-hop evidence using rows through cutoff only."""
     acc = str(account)
-    sub_out = df_cut.loc[(df_cut["src"] == acc) & (df_cut["dst"] != acc)]
-    sub_in = df_cut.loc[(df_cut["dst"] == acc) & (df_cut["src"] != acc)]
-    out_peers = sub_out["dst"].value_counts().head(top_k)
-    in_peers = sub_in["src"].value_counts().head(top_k)
+    past = df_cut.loc[df_cut["ts"] <= cutoff]
+    sub_out = past.loc[(past["src"] == acc) & (past["dst"] != acc)]
+    sub_in = past.loc[(past["dst"] == acc) & (past["src"] != acc)]
+    all_direct = set(sub_out["dst"].astype(str)) | set(sub_in["src"].astype(str))
+    out_counts = sub_out["dst"].value_counts()
+    in_counts = sub_in["src"].value_counts()
+    out_peers = out_counts.loc[out_counts > 0].head(top_k)
+    in_peers = in_counts.loc[in_counts > 0].head(top_k)
     hop1 = set(out_peers.index.astype(str)) | set(in_peers.index.astype(str))
 
-    hop2_peers = []
+    hop2_counts = pd.Series(dtype="int64")
     if hop1:
-        sub_h2 = df_cut.loc[
-            (df_cut["src"].isin(hop1) | df_cut["dst"].isin(hop1))
-            & (df_cut["src"] != acc)
-            & (df_cut["dst"] != acc)
-        ]
-        # Count distinct 2-hop counterparties connected through 1-hop neighbors
-        cand = set(sub_h2["src"].astype(str)) | set(sub_h2["dst"].astype(str))
-        cand -= hop1
-        hop2_peers = sorted(cand)[:top_k]
+        src_hop1 = past["src"].astype(str).isin(hop1)
+        dst_hop1 = past["dst"].astype(str).isin(hop1)
+        src_ids = past["src"].astype(str)
+        dst_ids = past["dst"].astype(str)
+        out_mask = src_hop1 & ~dst_hop1 & ~dst_ids.isin(all_direct) & (dst_ids != acc)
+        in_mask = dst_hop1 & ~src_hop1 & ~src_ids.isin(all_direct) & (src_ids != acc)
+        candidates = pd.concat([past.loc[out_mask, "dst"], past.loc[in_mask, "src"]]).astype(str)
+        hop2_counts = candidates.value_counts()
+        hop2_counts = hop2_counts.loc[hop2_counts > 0].head(top_k)
 
     parts = []
     if len(out_peers):
         parts.append("top 1-hop out: " + ", ".join(f"{k} ({int(v)} tx)" for k, v in out_peers.items()))
     if len(in_peers):
         parts.append("top 1-hop in: " + ", ".join(f"{k} ({int(v)} tx)" for k, v in in_peers.items()))
-    if hop2_peers:
-        parts.append(f"{len(hop2_peers)} sample 2-hop neighbors: " + ", ".join(hop2_peers))
+    if len(hop2_counts):
+        parts.append("sample 2-hop neighbors: " + ", ".join(
+            f"{k} ({int(v)} tx via 1-hop)" for k, v in hop2_counts.items()
+        ))
     if not parts:
         return "connected accounts: none in past window"
     return "connected accounts: " + "; ".join(parts)
